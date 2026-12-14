@@ -32,10 +32,7 @@ export default function Navbar({ openNav }: Props) {
       } duration-200 h-16 lg:h-20 z-[10000] fixed w-full border-b border-slate-200 text-slate-950`}
     >
       <div className="section-container flex h-full items-center lg:grid lg:grid-rows-1 lg:grid-cols-[1fr_auto_1fr]">
-        <div className="flex items-center gap-4 xl:gap-6">
-          <div className="hidden lg:block">
-            <LanguageSwitcher />
-          </div>
+        <div className="flex items-center">
           <a
             href="#home"
             onClick={(e) => {
@@ -75,7 +72,7 @@ export default function Navbar({ openNav }: Props) {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-3 xl:gap-6">
           <a
             href="#contact"
             className="btn-race hidden h-11 px-7 text-xs sm:inline-flex lg:max-xl:px-4"
@@ -87,6 +84,10 @@ export default function Navbar({ openNav }: Props) {
             <PiPhone className="w-4 h-4" aria-hidden="true" />
             {t("bookCall")}
           </a>
+
+          <div className="hidden lg:block">
+            <LanguageSwitcher />
+          </div>
 
           <button onClick={openNav} className="grid size-11 place-items-center lg:hidden text-slate-900" aria-label="Open menu" type="button">
             <HiBars3BottomRight className="w-7 h-7" />
