@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import type { GalleryTranslations } from "./Gallery";
-import { Maximize2 } from "lucide-react";
+import styles from "./Gallery.module.css";
 import {
   Carousel,
   CarouselApi,
@@ -15,19 +15,19 @@ import {
 
 type GalleryItem = {
   id: number;
-  image: string;
+  image: StaticImageData;
   alt: string;
 };
 
-export default function GalleryCarouselClient({
+export default function GalleryClient({
   items,
   labels,
 }: {
   labels: GalleryTranslations;
   items: GalleryItem[];
 }) {
-  const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
+  const section = useRef<HTMLElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
   const [lightboxApi, setLightboxApi] = useState<CarouselApi>();
   const [isOpen, setIsOpen] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -35,14 +35,11 @@ export default function GalleryCarouselClient({
   const triggerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    if (!api) return;
-    const sync = () => setCurrent(api.selectedScrollSnap());
-    sync();
-    api.on("select", sync).on("reInit", sync);
-    return () => {
-      api.off("select", sync).off("reInit", sync);
-    };
-  }, [api]);
+    const container = section.current;
+    const strip = rail.current;
+    if (!container || !strip) return;
+    return bindGalleryScroll(container, strip);
+  }, []);
 
   const openAt = (index: number) => {
     triggerRef.current = document.activeElement as HTMLElement | null;
@@ -69,52 +66,40 @@ export default function GalleryCarouselClient({
   }, [isOpen]);
 
   return (
-    <>
-      <div className="mt-8 section-container relative">
-        <Carousel setApi={setApi} opts={{ align: "center", loop: true }} aria-label={labels.title}>
-          <CarouselContent>
-            {items.map((g, i) => (
-              <CarouselItem key={g.id} className="basis-[84%] sm:basis-[65%] lg:basis-[56%]">
-                <button
-                  className={`group block w-full cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:[clip-path:none] focus-visible:outline-white motion-safe:transition-all motion-safe:duration-300 ${
-                    current === i ? "" : "[clip-path:inset(6%_0)] opacity-60 hover:opacity-100"
-                  }`}
-                  onClick={() => openAt(i)}
-                  type="button"
-                  aria-label={`${labels.open} · ${g.alt}`}
-                >
-                  <div className="relative w-full aspect-[4/5] overflow-hidden sm:aspect-[3/2]">
-                    <Image
-                      src={g.image}
-                      alt={g.alt}
-                      fill
-                      style={{ objectFit: "cover", objectPosition: g.id === 2 ? "center bottom" : "center" }}
-                      className="motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
-                      sizes="(max-width: 640px) 84vw, (max-width: 1024px) 65vw, 680px"
-                    />
-                    <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/30 transition-colors duration-300 flex items-center justify-center">
-                      <span className="w-11 h-11 rounded-full bg-white/90 flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
-                        <Maximize2 className="w-4 h-4 text-slate-900" aria-hidden="true" />
-                      </span>
-                    </div>
-                  </div>
-                </button>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <div className="mt-5 flex items-center gap-3 sm:gap-6">
-            <output className="shrink-0 font-mono text-sm text-slate-300" aria-live="polite">
-              <strong className="text-white">{String(current + 1).padStart(2, "0")}</strong>
-              {" / "}{items.length}
-            </output>
-            <div className="hidden h-px flex-1 bg-white/25 sm:block" />
-            <p className="flex-1 text-xs text-slate-200 sm:flex-none sm:text-base">{items[current].alt}</p>
-            <div className="flex gap-2">
-              <CarouselPrevious aria-label={labels.previous} className="static size-11 translate-y-0 rounded-none border-white/35 bg-transparent text-white hover:bg-white hover:text-navy" />
-              <CarouselNext aria-label={labels.next} className="static size-11 translate-y-0 rounded-none border-white/35 bg-transparent text-white hover:bg-white hover:text-navy" />
-            </div>
+    <section id="gallery" ref={section} className={styles.gallery}>
+      <div className={styles.panel}>
+        <div className="trackside-stripes pointer-events-none absolute inset-y-0 right-[6%] w-[14%]" aria-hidden="true" />
+        <div className="section-container relative w-full sm:flex sm:items-end sm:justify-between sm:gap-6">
+          <div>
+            <span className="race-label">{labels.eyebrow}</span>
+            <h2 className="mt-3 section-heading text-white">{labels.title}</h2>
           </div>
-        </Carousel>
+          <p className="mt-3 text-slate-300 sm:mb-1 sm:text-lg">{labels.intro}</p>
+        </div>
+        <div ref={rail} data-photos className={styles.rail}>
+          {items.map((photo, index) => (
+            <button
+              key={photo.id}
+              type="button"
+              className={styles.photo}
+              style={{ aspectRatio: photo.image.width / photo.image.height }}
+              aria-label={`${labels.open} · ${photo.alt}`}
+              onClick={() => openAt(index)}
+              onFocus={(event) => {
+                if (event.target.matches(":focus-visible")) {
+                  event.target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+                }
+              }}
+            >
+              <Image
+                src={photo.image}
+                alt={photo.alt}
+                sizes="(max-width: 640px) 85vw, 55vw"
+                className="h-full w-auto max-w-none motion-safe:transition-transform motion-safe:duration-500 hover:scale-[1.035]"
+              />
+            </button>
+          ))}
+        </div>
       </div>
 
       <div
@@ -163,7 +148,7 @@ export default function GalleryCarouselClient({
           </Carousel>
         </div>
       </div>
-    </>
+    </section>
   );
 }
 
@@ -185,4 +170,42 @@ function trapFocus(e: KeyboardEvent, container: HTMLElement | null) {
     e.preventDefault();
     first.focus();
   }
+}
+
+// On desktop one vertical pixel advances the strip by one pixel.
+// Touch and reduced-motion visitors use the native horizontal scroller.
+function bindGalleryScroll(section: HTMLElement, rail: HTMLDivElement) {
+  const desktop = window.matchMedia(
+    "(min-width: 1024px) and (min-height: 640px) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+  );
+  let distance = 0;
+  let inset = 0;
+  const sync = () => {
+    const progress = inset - section.getBoundingClientRect().top;
+    if (progress < -window.innerHeight || progress > distance + window.innerHeight) return;
+    rail.scrollLeft = Math.min(distance, Math.max(0, progress));
+  };
+  const measure = () => {
+    window.removeEventListener("scroll", sync);
+    if (!desktop.matches) {
+      section.removeAttribute("data-pinned");
+      section.style.removeProperty("--travel");
+      return;
+    }
+    section.setAttribute("data-pinned", "");
+    inset = parseFloat(getComputedStyle(section).scrollMarginTop);
+    distance = rail.scrollWidth - rail.clientWidth;
+    section.style.setProperty("--travel", distance + "px");
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+  };
+  const observer = new ResizeObserver(measure);
+  observer.observe(rail);
+  desktop.addEventListener("change", measure);
+  measure();
+  return () => {
+    observer.disconnect();
+    desktop.removeEventListener("change", measure);
+    window.removeEventListener("scroll", sync);
+  };
 }

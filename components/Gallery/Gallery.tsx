@@ -1,4 +1,14 @@
-import GalleryCarouselClient from "./GalleryClientCarousel";
+import corner from "@/public/images/martinka2.jpeg";
+import grid from "@/public/images/markusz.jpeg";
+import podium from "@/public/images/rx2.jpg";
+import cockpit from "@/public/images/kika.jpeg";
+import trophy from "@/public/images/world-champs.jpg";
+import helmet from "@/public/images/szoke-m.jpeg";
+import portrait from "@/public/images/martin-head.jpeg";
+import salzburgring from "@/public/images/shranziGallery.jpg";
+import paddock from "@/public/images/jesoloMartinka.webp";
+import jesolo from "@/public/images/jesoloMartinka2.jpg";
+import GalleryClient from "./GalleryClient";
 
 export type GalleryTranslations = {
   eyebrow: string;
@@ -11,39 +21,24 @@ export type GalleryTranslations = {
   photos: string[];
 };
 
-type GalleryItem = {
-  id: number;
-  image: string;
-};
+const photos = [
+  { id: 2, image: corner },
+  { id: 3, image: grid },
+  { id: 1, image: podium },
+  { id: 7, image: portrait },
+  { id: 5, image: trophy },
+  { id: 6, image: helmet },
+  { id: 4, image: cockpit },
+  { id: 8, image: salzburgring },
+  { id: 9, image: paddock },
+  { id: 10, image: jesolo },
+];
 
 export default function Gallery({ t }: { t: GalleryTranslations }) {
-  const photos: GalleryItem[] = [
-    { id: 2, image: "/images/martinka2.jpeg" },
-    { id: 3, image: "/images/markusz.jpeg" },
-    { id: 1, image: "/images/rx2.jpg" },
-    { id: 4, image: "/images/kika.jpeg" },
-    { id: 5, image: "/images/world-champs.jpg" },
-    { id: 6, image: "/images/szoke-m.jpeg" },
-    { id: 7, image: "/images/martin-head.jpeg" },
-    { id: 8, image: "/images/shranziGallery.jpg" },
-    { id: 9, image: "/images/jesoloMartinka.webp" },
-    { id: 10, image: "/images/jesoloMartinka2.jpg" },
-  ];
-
   const items = photos.map((photo) => ({
     ...photo,
     alt: t.photos[photo.id - 1],
   }));
 
-  return (
-    <section id="gallery" className="relative overflow-hidden py-14 sm:py-20">
-      <div className="trackside-stripes pointer-events-none absolute inset-y-0 right-[6%] w-[14%]" aria-hidden="true" />
-      <div className="section-container relative">
-        <span className="race-label">{t.eyebrow}</span>
-        <h2 className="mt-4 section-heading text-white">{t.title}</h2>
-        <p className="mt-5 text-[#d5dfec] text-lg max-w-2xl">{t.intro}</p>
-      </div>
-      <GalleryCarouselClient items={items} labels={t} />
-    </section>
-  );
+  return <GalleryClient items={items} labels={t} />;
 }
