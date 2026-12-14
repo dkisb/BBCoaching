@@ -40,13 +40,12 @@ export default function Hero({ t }: { t: HeroTranslations }) {
             alt={t.imageAlt}
             fill
             priority
-            sizes="(min-width: 1024px) 57vw, 100vw"
-            className="object-cover object-[55%_39%]"
+            sizes="(min-width: 1024px) 84vw, 100vw"
+            className="object-cover object-[55%_40%]"
           />
-          <p className="absolute bottom-5 right-6 hidden bg-navy/85 px-4 py-2 font-mono text-xs font-medium uppercase tracking-widest text-white lg:block">
-            {t.imageCaption}
-          </p>
+          <div className="hero-shade absolute inset-0" aria-hidden="true" />
         </div>
+        <p className="race-label absolute bottom-[3.5vw] right-8 hidden text-navy lg:flex">{t.imageCaption}</p>
 
         <div className="section-container">
           <div className="hero-copy">
@@ -62,7 +61,7 @@ export default function Hero({ t }: { t: HeroTranslations }) {
         </div>
       </section>
 
-      <div className="border-y border-slate-200 bg-paper text-navy">
+      <div className="proof-cut relative border-b border-slate-200 bg-paper text-navy">
         <div className="section-container grid grid-cols-2 items-center gap-x-4 gap-y-6 py-7 sm:grid-cols-4 lg:py-9">
           {stats.map((stat) => (
             <div

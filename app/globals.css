@@ -174,16 +174,22 @@ html {
     clip-path: polygon(0.9em 0, 100% 0, calc(100% - 0.9em) 100%, 0 100%);
   }
   .hero-photo {
-    position: relative;
-    height: min(69vw, 26rem);
-    background: var(--color-brand);
-    clip-path: polygon(0 0, 100% 0, 100% 87%, 0 100%);
+    position: absolute;
+    inset: 4rem 0 auto;
+    height: min(81vw, 29rem);
+    z-index: -1;
   }
-  .hero-photo img {
-    clip-path: polygon(0 0, 100% 0, 100% 87%, 0 calc(100% - 8px));
+  .hero-shade {
+    background: linear-gradient(0deg, white 5%, #ffffffeb 19%, transparent 46%);
   }
   .hero-copy {
-    padding-block: 1.25rem 2.5rem;
+    padding-block: min(65vw, 23rem) 2.5rem;
+  }
+  .proof-cut {
+    --cut: min(3vw, 3rem);
+    margin-top: calc(-1 * var(--cut));
+    padding-top: var(--cut);
+    clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
   }
   .hero-title {
     margin-top: 1rem;
@@ -199,26 +205,26 @@ html {
   }
   @media (min-width: 1024px) {
     .hero-photo {
-      position: absolute;
-      inset: 5rem 0 0 auto;
-      width: 57%;
+      inset: 0 0 0 auto;
+      width: 84%;
       height: auto;
-      clip-path: polygon(21% 0, 100% 0, 100% 100%, 0 100%);
     }
-    .hero-photo img {
-      clip-path: polygon(calc(21% + 4px) 0, 100% 0, 100% 100%, 18px 100%);
+    .hero-shade {
+      background:
+        linear-gradient(90deg, white 0%, #ffffffeb 15%, #ffffffc2 34%, transparent 54%),
+        linear-gradient(0deg, #fffffff2, transparent 32%);
     }
     .hero-copy {
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      width: 46%;
+      width: 55%;
       padding-block: 4rem;
       min-height: clamp(34rem, 70svh, 46rem);
     }
     .hero-title {
-      font-size: min(7.7vw, 7.25rem);
+      font-size: min(8.3vw, 7.75rem);
     }
     :lang(hu).hero-title {
       font-size: min(6.7vw, 6.25rem);
