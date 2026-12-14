@@ -51,21 +51,13 @@ export default function TimelineItem({
       </span>
 
       <div>
-        <div className="flex items-center gap-2 flex-wrap">
-          <h3 className="font-semibold text-slate-950 text-sm sm:text-base">{role}</h3>
-          <span
-            className={cn(
-              "text-[10px] uppercase tracking-wide font-semibold px-2 py-0.5 rounded-full",
-              type === "achievement" ? "bg-brand/10 text-brand" : "bg-slate-100 text-slate-500"
-            )}
-          >
-            {tagLabel}
-          </span>
-        </div>
-
-        <p className="mt-0.5 text-sm text-slate-500">
-          {company ? `${company} · ` : ""}
-          {duration}
+        <h3 className="font-bold text-navy">
+          <span className="sr-only">{tagLabel} · </span>
+          {role}
+        </h3>
+        <p className="mt-1 text-sm font-medium text-slate-600">
+          <span className="font-mono font-semibold text-brand">{duration}</span>
+          {company && ` · ${company}`}
         </p>
 
         {description ? (

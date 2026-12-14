@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import TimelineItem, { TimelineItemProps } from "./TimelineItem";
-import AOSBlock from "../common/AOSBlock";
 import { cn } from "@/lib/utils";
 
 export type ResumeTranslations = {
@@ -116,42 +115,53 @@ export default function Resume({ t }: { t: ResumeTranslations }) {
     },
   ];
 
-  // Every entry stays in the HTML so crawlers see all credentials; extras are only visually collapsed.
-  const lastVisibleIndex = expanded ? timeline.length - 1 : Math.min(VISIBLE_COUNT, timeline.length) - 1;
+  const recent = timeline.slice(0, VISIBLE_COUNT);
+  const earlier = timeline.slice(VISIBLE_COUNT);
 
   return (
-    <div>
-      <span className="section-eyebrow">{t.eyebrow}</span>
-      <h2 className="mt-4 section-heading">
-        {t.title} <span className="text-brand">{t.titleHighlight}</span>
-      </h2>
-
-      <div className="mt-14">
-        <AOSBlock animation="fade-up" delay={100}>
-          <div>
-            {timeline.map((item, idx) => (
-              <div key={`${item.role}-${idx}`} className={idx > lastVisibleIndex ? "hidden" : undefined}>
-                <TimelineItem {...item} isLast={idx === lastVisibleIndex} />
-              </div>
-            ))}
-          </div>
-        </AOSBlock>
-
-        {timeline.length > VISIBLE_COUNT ? (
+    <>
+      <div className="flex flex-col items-start">
+        <span className="section-eyebrow">{t.eyebrow}</span>
+        <h2 className="mt-4 section-heading text-[clamp(2.5rem,4.7vw,3.75rem)]">
+          {t.title} <span className="text-brand">{t.titleHighlight}</span>
+        </h2>
+        <ol className="mt-6 flex w-full flex-1 flex-col">
+          {recent.map((item, index) => (
+            <li key={item.role} className="flex flex-auto last:flex-none">
+              <TimelineItem {...item} isLast={index === recent.length - 1} />
+            </li>
+          ))}
+        </ol>
+        {earlier.length > 0 && (
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
             aria-expanded={expanded}
-            className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand"
+            aria-controls="earlier-results"
+            className="mt-8 inline-flex h-12 items-center gap-2 text-sm font-bold text-brand hover:underline"
           >
             {expanded ? t.showLess : t.showMore}
             <ChevronDown
-              className={cn("w-4 h-4 transition-transform", expanded && "rotate-180")}
+              className={cn("size-4 transition-transform", expanded && "rotate-180")}
               aria-hidden="true"
             />
           </button>
-        ) : null}
+        )}
       </div>
-    </div>
+      <ol
+        id="earlier-results"
+        hidden={!expanded}
+        className={cn(
+          "col-span-full gap-x-8 gap-y-6 border-t border-slate-200 pt-8 sm:grid-cols-2 lg:grid-cols-3",
+          expanded && "grid"
+        )}
+      >
+        {earlier.map((item) => (
+          <li key={item.role}>
+            <TimelineItem {...item} isLast />
+          </li>
+        ))}
+      </ol>
+    </>
   );
 }

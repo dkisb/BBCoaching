@@ -20,7 +20,7 @@ export default function Home({ t }: { t: Messages }) {
         <LapReplay t={t.replay} />
 
         <section id="about" className="bg-white py-14 sm:py-20">
-          <div className="section-container grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div className="section-container grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-10">
             <About t={t.about} />
             <Resume t={t.resume} />
           </div>

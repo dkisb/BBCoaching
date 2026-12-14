@@ -17,19 +17,19 @@ type Props = {
 
 export default function About({ t }: Props) {
   return (
-    <div>
+    <div className="flex flex-col items-start">
       <span className="section-eyebrow">{t.eyebrow}</span>
-      <h2 className="mt-4 section-heading">
+      <h2 className="mt-4 section-heading text-[clamp(2.5rem,4.7vw,3.75rem)]">
         {t.title} <span className="text-brand">{t.titleHighlight}</span>
       </h2>
 
-      <div className="relative mt-6 aspect-[2/1] overflow-hidden">
+      <div className="relative w-full mt-6 aspect-[19/10] overflow-hidden">
         <Image
           src="/images/about.jpg"
           alt={t.imageAlt}
           fill
           sizes="(min-width: 1280px) 576px, (min-width: 1024px) 46vw, 95vw"
-          className="object-cover object-[50%_30%]"
+          className="object-cover object-top"
         />
       </div>
       <p className="mt-6 text-slate-700 leading-relaxed">{t.paragraph1}</p>

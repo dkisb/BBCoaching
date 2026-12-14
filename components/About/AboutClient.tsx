@@ -20,7 +20,7 @@ export default function AboutClient({ ctaText }: Props) {
   }, []);
 
   return (
-    <div data-aos="zoom-in" data-aos-anchor-placement="top-center">
+    <div className="mt-auto">
       <a
         href="#contact"
         className="btn-race mt-8"

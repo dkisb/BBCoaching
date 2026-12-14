@@ -85,9 +85,9 @@
     }
   },
   "resume": {
-    "eyebrow": "Career & Results",
-    "title": "Experience",
-    "titleHighlight": "& Achievements",
+    "eyebrow": "Timeline",
+    "title": "Career",
+    "titleHighlight": "& Results",
     "tags": {
       "work": "Work",
       "achievement": "Achievement"
