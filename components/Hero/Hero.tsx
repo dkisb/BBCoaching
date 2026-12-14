@@ -31,7 +31,7 @@ export default function Hero({ t }: { t: HeroTranslations }) {
     <>
       <section
         id="hero"
-        className="relative isolate flex min-h-[min(100svh,60rem)] items-end overflow-hidden bg-navy text-white lg:items-center"
+        className="relative isolate flex min-h-[min(100svh,60rem)] items-end overflow-hidden bg-white text-navy lg:items-center"
       >
         <div className="absolute inset-x-0 top-0 -z-20 h-[92vw] max-h-[42rem] lg:inset-y-0 lg:left-auto lg:h-auto lg:max-h-none lg:w-[84%]">
           <Image
@@ -42,22 +42,22 @@ export default function Hero({ t }: { t: HeroTranslations }) {
             sizes="(min-width: 1024px) 84vw, 100vw"
             className="object-cover object-[55%_40%]"
           />
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy to-transparent lg:hidden" aria-hidden="true" />
+          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white to-transparent lg:hidden" aria-hidden="true" />
         </div>
         <div className="hero-shade absolute inset-0 -z-10" aria-hidden="true" />
 
         <div className="section-container w-full pb-20 pt-[70vw] sm:pt-[60vw] lg:py-40">
-          <p className="race-label text-white [text-shadow:0_1px_5px_#061931]">{t.eyebrow}</p>
+          <p className="race-label text-slate-700">{t.eyebrow}</p>
           <h1 className="mt-5 font-display text-[clamp(3.4rem,15.5vw,9rem)] font-extrabold uppercase italic leading-[0.91] tracking-[-0.02em] lg:text-[clamp(5rem,8.6vw,9rem)]">
             {t.title}
             <br />
-            <em className="text-yellow">{t.titleHighlight}</em>
+            <em className="text-brand">{t.titleHighlight}</em>
           </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-[#f2f5fc] sm:text-lg">{t.subtitle}</p>
+          <p className="mt-6 max-w-md text-base leading-relaxed text-slate-600 sm:text-lg">{t.subtitle}</p>
           <HeroClient ctaText={t.readMore} note={t.ctaNote} />
         </div>
 
-        <p className="race-label absolute bottom-16 right-8 hidden text-white lg:flex">{t.imageCaption}</p>
+        <p className="race-label absolute bottom-16 right-8 hidden text-navy lg:flex">{t.imageCaption}</p>
       </section>
 
       <div className="proof-cut relative -mt-10 bg-paper text-navy lg:-mt-[3.5vw]">

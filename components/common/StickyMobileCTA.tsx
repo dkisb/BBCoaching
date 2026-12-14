@@ -18,7 +18,7 @@ export default function StickyMobileCTA() {
 
   return (
     <div
-      className={`lg:hidden fixed inset-x-0 bottom-0 z-[9999] p-3 bg-navy/95 backdrop-blur border-t border-white/15 transition-transform duration-300 ${
+      className={`lg:hidden fixed inset-x-0 bottom-0 z-[9999] p-3 bg-white/95 backdrop-blur border-t border-slate-200 transition-transform duration-300 ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >

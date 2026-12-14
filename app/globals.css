@@ -8,7 +8,7 @@ html {
 }
 
 :root {
-  --color-brand: #e0103a;
+  --color-brand: #0046e0;
   --color-brand-foreground: #ffffff;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
@@ -86,9 +86,9 @@ html {
   --color-navy: #061931;
   --color-navy-deep: #041125;
   --color-navy-soft: #0a2342;
-  --color-yellow: #ffcf24;
+  --color-highlight: #4d84ff;
   --color-paper: #f4f6fa;
-  --color-brand-ink: #d70631;
+  --color-brand-ink: #0039b8;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -145,7 +145,7 @@ html {
   .section-container {
     @apply max-w-7xl mx-auto px-5 sm:px-8;
   }
-  /* Mono label with the red and yellow race mark in front of it. */
+  /* Mono label with the two-blue race mark in front of it. */
   .section-eyebrow,
   .race-label {
     @apply inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.08em];
@@ -160,7 +160,7 @@ html {
     height: 0.87em;
     flex: none;
     transform: skewX(-19deg);
-    background: linear-gradient(90deg, #f91541 56%, transparent 56% 66%, #ffcf24 66%);
+    background: linear-gradient(90deg, #0046e0 56%, transparent 56% 66%, #4d84ff 66%);
   }
   .section-heading {
     @apply font-display italic font-extrabold uppercase leading-[0.92] tracking-[-0.01em] text-navy text-[clamp(2.5rem,5.4vw,5rem)];
@@ -168,15 +168,15 @@ html {
   .surface-card {
     @apply bg-white border border-slate-200 rounded-sm transition-colors hover:border-slate-300;
   }
-  /* Slanted race button; clip-path hides outlines, so focus swaps to yellow instead. */
+  /* Slanted race button; clip-path hides outlines, so focus swaps to navy instead. */
   .btn-race {
-    @apply inline-flex h-12 items-center justify-center gap-3 bg-brand px-8 text-sm font-extrabold uppercase tracking-[0.045em] text-white whitespace-nowrap transition-colors hover:bg-[#b80c30] focus-visible:bg-yellow focus-visible:text-navy focus-visible:outline-none disabled:opacity-60;
+    @apply inline-flex h-12 items-center justify-center gap-3 bg-brand px-8 text-sm font-extrabold uppercase tracking-[0.045em] text-white whitespace-nowrap transition-colors hover:bg-[#0037b3] focus-visible:bg-navy focus-visible:text-white focus-visible:outline-none disabled:opacity-60;
     clip-path: polygon(0.9em 0, 100% 0, calc(100% - 0.9em) 100%, 0 100%);
   }
   .hero-shade {
     background:
-      linear-gradient(0deg, #061931 38%, transparent 66%),
-      linear-gradient(0deg, #06193100 30%, #0619317d 55%, transparent 69%);
+      linear-gradient(0deg, #ffffff 38%, #ffffff00 66%),
+      linear-gradient(0deg, #ffffff00 30%, #ffffff7d 55%, #ffffff00 69%);
   }
   .proof-cut {
     clip-path: polygon(0 2.5rem, 100% 0, 100% 100%, 0 100%);
@@ -188,9 +188,8 @@ html {
   @media (min-width: 1024px) {
     .hero-shade {
       background:
-        linear-gradient(90deg, #061931 16%, #061931e8 28%, #061931a1 43%, #06193100 61%),
-        linear-gradient(0deg, #03152be6, transparent 37%, transparent 84%, #05163055),
-        linear-gradient(90deg, transparent 25%, #06193144 41%, transparent 56%);
+        linear-gradient(90deg, #ffffff 16%, #ffffffeb 28%, #ffffffa8 43%, #ffffff00 61%),
+        linear-gradient(0deg, #ffffffe6, #ffffff00 30%);
     }
     .proof-cut {
       clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 100%);

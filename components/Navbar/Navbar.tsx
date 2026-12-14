@@ -36,8 +36,8 @@ export default function Navbar({ openNav }: Props) {
   return (
     <header
       className={`transition-all ${
-        navBg ? "bg-navy/95 backdrop-blur" : "bg-navy"
-      } duration-200 h-16 lg:h-20 z-[10000] fixed w-full border-b border-white/20 text-white`}
+        navBg ? "bg-white/90 backdrop-blur shadow-sm" : "bg-white"
+      } duration-200 h-16 lg:h-20 z-[10000] fixed w-full border-b border-slate-200 text-slate-950`}
     >
       <div className="section-container flex items-center h-full justify-between">
         <div className="flex items-center space-x-2">
@@ -51,7 +51,7 @@ export default function Navbar({ openNav }: Props) {
             aria-label="Go to home"
           >
             <Image
-              src="/images/logo.png"
+              src="/images/logoDark.png"
               alt="BB Coaching logo"
               width={180}
               height={180}
@@ -71,7 +71,7 @@ export default function Navbar({ openNav }: Props) {
                     e.preventDefault();
                     smoothScrollTo(link.url.slice(1), { offset: -100, duration: 600 });
                   }}
-                  className="text-[0.8rem] font-extrabold uppercase tracking-[0.045em] text-white/90 hover:text-yellow transition-colors duration-200"
+                  className="text-[0.8rem] font-extrabold uppercase tracking-[0.045em] text-slate-700 hover:text-brand transition-colors duration-200"
                 >
                   {link.label}
                 </a>
@@ -96,7 +96,7 @@ export default function Navbar({ openNav }: Props) {
             {t("bookCall")}
           </a>
 
-          <button onClick={openNav} className="xl:hidden text-white" aria-label="Open menu" type="button">
+          <button onClick={openNav} className="xl:hidden text-slate-900" aria-label="Open menu" type="button">
             <HiBars3BottomRight className="w-7 h-7" />
           </button>
         </div>

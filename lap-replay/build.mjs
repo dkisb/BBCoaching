@@ -1,5 +1,5 @@
 // Builds public/lap-replay/index.html: one self-contained page (engine, track data, fonts, logo)
-// in the site's navy, red and yellow colours. Run with `bun run build:replay` after editing a source file.
+// in the site's navy and blue colours. Run with `bun run build:replay` after editing a source file.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,7 +9,7 @@ const root = join(here, "..");
 const read = (file) => readFileSync(join(here, file), "utf8");
 const base64 = (file) => readFileSync(file).toString("base64");
 
-const YELLOW = "#ffcf24";
+const HIGHLIGHT = "#4d84ff";
 const LOSS = "#ff4d6a";
 
 // Every swap must match, so a source edit that breaks the theme fails the build instead of shipping silently.
@@ -30,10 +30,10 @@ const page = read("frame.html")
   .replace("</body>", () => `<!--\n${licences}\n-->\n</body>`);
 
 const themed = swap(page, [
-  ["const gain='#bdfd47',loss='#ff7861'", `const gain='${YELLOW}',loss='${LOSS}'`],
+  ["const gain='#bdfd47',loss='#ff7861'", `const gain='${HIGHLIGHT}',loss='${LOSS}'`],
   // The site starts playback when the replay scrolls into view, so it must not autoplay on load.
   ["choose(Number(el('track').value),true);", "choose(Number(el('track').value),false);"],
-  ["#bdfd47", YELLOW],
+  ["#bdfd47", HIGHLIGHT],
   ["#9eb7b7", "#a9bdd8"],
   ["#243b40", "#1b3558"],
   ["#587075", "#58739a"],
@@ -41,7 +41,7 @@ const themed = swap(page, [
   ["#293536", "#21395a"],
   [
     "</head>",
-    `<style>body{background:#061931}details{color:#a9b9d0}main{padding-bottom:2px}.replay{--bg:#0a2342;--line:#24426b;--dim:#a9b9d0;--lime:${YELLOW};--red:${LOSS};border-radius:0}</style></head>`,
+    `<style>body{background:#061931}details{color:#a9b9d0}main{padding-bottom:2px}.replay{--bg:#0a2342;--line:#24426b;--dim:#a9b9d0;--lime:${HIGHLIGHT};--red:${LOSS};border-radius:0}</style></head>`,
   ],
 ]);
 

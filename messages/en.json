@@ -52,7 +52,7 @@
     "eyebrow": "Inside the debrief",
     "title": "One corner",
     "titleHighlight": "Two laps",
-    "intro": "Watch the gap between two laps change around the circuit. Yellow shows where the second lap gains time. Red shows where it loses time. Select a zone to compare speed, throttle and brake up close.",
+    "intro": "Watch the gap between two laps change around the circuit. Blue shows where the second lap gains time. Red shows where it loses time. Select a zone to compare speed, throttle and brake up close.",
     "meta": "12 circuits / Simulated laps",
     "frameTitle": "Interactive lap replay"
   },

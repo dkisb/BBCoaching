@@ -23,7 +23,7 @@ export default function HeroClient({ ctaText, note }: Props) {
         {ctaText}
         <ArrowUpRight className="size-5" aria-hidden="true" />
       </a>
-      <small className="text-sm font-semibold text-[#d5dfec]">{note}</small>
+      <small className="text-sm font-semibold text-slate-500">{note}</small>
     </div>
   );
 }

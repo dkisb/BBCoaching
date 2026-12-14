@@ -19,7 +19,7 @@ export default function LapReplay({ t }: { t: ReplayTranslations }) {
             <h2 className="section-heading mt-4 text-white">
               {t.title}
               <br />
-              <em className="text-yellow">{t.titleHighlight}</em>
+              <em className="text-highlight">{t.titleHighlight}</em>
             </h2>
           </div>
           <div>

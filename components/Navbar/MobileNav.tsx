@@ -45,14 +45,14 @@ export default function MobileNav({ showNav, closeNav }: Props) {
       />
       <nav
         aria-label="Mobile"
-        className={`${navOpen} fixed justify-center flex flex-col h-full transform transition-all duration-500 delay-300 w-[80%] sm:w-[60%] bg-navy text-white shadow-2xl space-y-6 z-[100005] right-0`}
+        className={`${navOpen} fixed justify-center flex flex-col h-full transform transition-all duration-500 delay-300 w-[80%] sm:w-[60%] bg-white text-slate-950 shadow-2xl space-y-6 z-[100005] right-0`}
         role="dialog"
         aria-modal="true"
         inert={!showNav}
       >
         <button
           onClick={closeNav}
-          className="absolute top-[1.2rem] right-[1.4rem] sm:w-8 sm:h-8 w-6 h-6 text-white"
+          className="absolute top-[1.2rem] right-[1.4rem] sm:w-8 sm:h-8 w-6 h-6 text-slate-900"
           aria-label="Close menu"
           type="button"
         >
@@ -75,7 +75,7 @@ export default function MobileNav({ showNav, closeNav }: Props) {
                 }}
                 className="block"
               >
-                <span className="w-fit ml-12 font-display text-3xl font-extrabold uppercase italic text-white hover:text-yellow sm:text-4xl">
+                <span className="w-fit ml-12 font-display text-3xl font-extrabold uppercase italic text-navy hover:text-brand sm:text-4xl">
                   {link.label}
                 </span>
               </a>
