@@ -173,28 +173,65 @@ html {
     @apply inline-flex h-12 items-center justify-center gap-3 bg-brand px-8 text-sm font-extrabold uppercase tracking-[0.045em] text-white whitespace-nowrap transition-colors hover:bg-[#0037b3] focus-visible:bg-navy focus-visible:text-white focus-visible:outline-none disabled:opacity-60;
     clip-path: polygon(0.9em 0, 100% 0, calc(100% - 0.9em) 100%, 0 100%);
   }
-  .hero-shade {
-    background:
-      linear-gradient(0deg, #ffffff 38%, #ffffff00 66%),
-      linear-gradient(0deg, #ffffff00 30%, #ffffff7d 55%, #ffffff00 69%);
+  .hero-photo {
+    position: relative;
+    height: min(69vw, 26rem);
+    background: var(--color-brand);
+    clip-path: polygon(0 0, 100% 0, 100% 87%, 0 100%);
   }
-  .proof-cut {
-    clip-path: polygon(0 2.5rem, 100% 0, 100% 100%, 0 100%);
+  .hero-photo img {
+    clip-path: polygon(0 0, 100% 0, 100% 87%, 0 calc(100% - 8px));
+  }
+  .hero-copy {
+    padding-block: 1.25rem 2.5rem;
+  }
+  .hero-title {
+    margin-top: 1rem;
+    font-size: clamp(3rem, 15vw, 6rem);
+    line-height: .96;
+  }
+  :lang(hu).hero-title {
+    font-size: clamp(2.65rem, 13.5vw, 5rem);
+    line-height: 1.03;
+  }
+  #replay {
+    scroll-margin-top: 4rem;
+  }
+  @media (min-width: 1024px) {
+    .hero-photo {
+      position: absolute;
+      inset: 5rem 0 0 auto;
+      width: 57%;
+      height: auto;
+      clip-path: polygon(21% 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .hero-photo img {
+      clip-path: polygon(calc(21% + 4px) 0, 100% 0, 100% 100%, 18px 100%);
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      width: 46%;
+      padding-block: 4rem;
+      min-height: clamp(34rem, 70svh, 46rem);
+    }
+    .hero-title {
+      font-size: min(7.7vw, 7.25rem);
+    }
+    :lang(hu).hero-title {
+      font-size: min(6.7vw, 6.25rem);
+    }
+    #replay {
+      scroll-margin-top: 5rem;
+    }
   }
   .trackside-stripes {
     background: repeating-linear-gradient(90deg, #25487544 0 20%, transparent 20% 27%);
     transform: skewX(-22deg);
   }
-  @media (min-width: 1024px) {
-    .hero-shade {
-      background:
-        linear-gradient(90deg, #ffffff 16%, #ffffffeb 28%, #ffffffa8 43%, #ffffff00 61%),
-        linear-gradient(0deg, #ffffffe6, #ffffff00 30%);
-    }
-    .proof-cut {
-      clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 100%);
-    }
-  }
+
 }
 /* Respect reduced-motion: no smooth scrolling and AOS content shown immediately. */
 @media (prefers-reduced-motion: reduce) {

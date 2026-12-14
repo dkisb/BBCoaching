@@ -20,7 +20,7 @@ type FormT = {
 };
 
 const inputClass =
-  "px-4 py-3.5 bg-white border border-slate-200 text-slate-900 outline-none rounded-sm w-full placeholder:text-slate-400 focus:ring-2 focus:ring-brand focus:border-brand transition-shadow";
+  "px-4 py-3.5 bg-white border border-slate-200 text-slate-900 outline-none rounded-sm w-full placeholder:text-slate-600 focus:ring-2 focus:ring-brand focus:border-brand transition-shadow";
 
 export default function ContactFormClient({ t }: { t: FormT }) {
   const [name, setName] = useState("");
@@ -81,7 +81,7 @@ export default function ContactFormClient({ t }: { t: FormT }) {
     <div
       data-aos="zoom-in"
       data-aos-anchor-placement="top-center"
-      className="md:p-10 p-6 surface-card"
+      className="p-5 sm:p-8 surface-card border-t-4 border-t-brand"
     >
       <form onSubmit={handleSubmit} noValidate>
         <label className="sr-only" htmlFor="name">

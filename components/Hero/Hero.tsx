@@ -8,6 +8,7 @@ export type HeroTranslations = {
   titleHighlight: string;
   subtitle: string;
   readMore: string;
+  replay: string;
   ctaNote: string;
   imageAlt: string;
   imageCaption: string;
@@ -31,49 +32,50 @@ export default function Hero({ t }: { t: HeroTranslations }) {
     <>
       <section
         id="hero"
-        className="relative isolate flex min-h-[min(100svh,60rem)] items-end overflow-hidden bg-white text-navy lg:items-center"
+        className="relative isolate bg-white pt-16 text-navy lg:pt-20"
       >
-        <div className="absolute inset-x-0 top-0 -z-20 h-[92vw] max-h-[42rem] lg:inset-y-0 lg:left-auto lg:h-auto lg:max-h-none lg:w-[84%]">
+        <div className="hero-photo">
           <Image
             src="/images/cez.jpg"
             alt={t.imageAlt}
             fill
             priority
-            sizes="(min-width: 1024px) 84vw, 100vw"
-            className="object-cover object-[55%_40%]"
+            sizes="(min-width: 1024px) 57vw, 100vw"
+            className="object-cover object-[55%_39%]"
           />
-          <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-white to-transparent lg:hidden" aria-hidden="true" />
-        </div>
-        <div className="hero-shade absolute inset-0 -z-10" aria-hidden="true" />
-
-        <div className="section-container w-full pb-20 pt-[70vw] sm:pt-[60vw] lg:py-40">
-          <p className="race-label text-slate-700">{t.eyebrow}</p>
-          <h1 className="mt-5 font-display text-[clamp(3.4rem,15.5vw,9rem)] font-extrabold uppercase italic leading-[0.91] tracking-[-0.02em] lg:text-[clamp(5rem,8.6vw,9rem)]">
-            {t.title}
-            <br />
-            <em className="text-brand">{t.titleHighlight}</em>
-          </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-slate-600 sm:text-lg">{t.subtitle}</p>
-          <HeroClient ctaText={t.readMore} note={t.ctaNote} />
+          <p className="absolute bottom-5 right-6 hidden bg-navy/85 px-4 py-2 font-mono text-xs font-medium uppercase tracking-widest text-white lg:block">
+            {t.imageCaption}
+          </p>
         </div>
 
-        <p className="race-label absolute bottom-16 right-8 hidden text-navy lg:flex">{t.imageCaption}</p>
+        <div className="section-container">
+          <div className="hero-copy">
+            <p className="race-label text-slate-700 max-[370px]:text-[10px]">{t.eyebrow}</p>
+            <h1 className="hero-title font-display font-extrabold uppercase italic tracking-[-0.02em]">
+              {t.title}
+              <br />
+              <em className="text-brand">{t.titleHighlight}</em>
+            </h1>
+            <p className="mt-5 text-pretty max-w-[42ch] text-base leading-relaxed text-slate-700 sm:text-lg lg:max-w-[37ch]">{t.subtitle}</p>
+            <HeroClient ctaText={t.readMore} note={t.ctaNote} replay={t.replay} />
+          </div>
+        </div>
       </section>
 
-      <div className="proof-cut relative -mt-10 bg-paper text-navy lg:-mt-[3.5vw]">
-        <div className="section-container flex flex-wrap items-center gap-x-6 gap-y-8 pb-10 pt-16 lg:flex-nowrap lg:justify-between lg:pb-12 lg:pt-[5vw]">
+      <div className="border-y border-slate-200 bg-paper text-navy">
+        <div className="section-container grid grid-cols-2 items-center gap-x-4 gap-y-6 py-7 sm:grid-cols-4 lg:py-9">
           {stats.map((stat) => (
             <div
               key={stat.title}
-              className="flex min-w-[6.5rem] flex-1 flex-col gap-2 lg:flex-row lg:items-center lg:gap-4 lg:border-r lg:border-navy/20 lg:pr-6"
+              className="flex flex-col gap-1 xl:flex-row xl:items-center xl:gap-4 sm:border-r sm:border-navy/15 sm:pr-3"
             >
-              <b className="font-display text-[clamp(2.2rem,7vw,3.4rem)] font-extrabold uppercase italic leading-none tracking-[-0.02em]">
+              <b className="font-display text-brand text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold uppercase italic leading-none tracking-[-0.02em]">
                 {stat.title}
               </b>
               <span className="whitespace-pre-line text-xs font-semibold leading-snug sm:text-sm">{stat.description}</span>
             </div>
           ))}
-          <div className="flex w-full items-center gap-4 lg:w-auto lg:flex-none">
+          <div className="flex flex-col items-start gap-2 sm:items-center">
             <span className="font-mono text-[0.7rem] font-semibold uppercase tracking-[0.08em] text-slate-600">
               {t.partnerPrefix}
             </span>
@@ -82,7 +84,7 @@ export default function Hero({ t }: { t: HeroTranslations }) {
               alt="SportGarage CZ"
               width={360}
               height={100}
-              className="h-auto w-36 brightness-50 contrast-[1.35] lg:w-44"
+              className="h-auto w-32 max-w-full brightness-50 contrast-[1.35] lg:w-44"
             />
           </div>
         </div>

@@ -18,9 +18,9 @@ export default function Navbar({ openNav }: Props) {
 
   const navLinks = [
     { id: 1, url: "#home", label: t("home") },
-    { id: 2, url: "#about", label: t("about") },
-    { id: 3, url: "#services", label: t("services") },
-    { id: 4, url: "#replay", label: t("replay") },
+    { id: 2, url: "#replay", label: t("replay") },
+    { id: 3, url: "#about", label: t("about") },
+    { id: 4, url: "#services", label: t("services") },
     { id: 5, url: "#testimonials", label: t("testimonials") },
     { id: 6, url: "#gallery", label: t("gallery") },
     { id: 7, url: "#contact", label: t("contact") },
@@ -96,7 +96,7 @@ export default function Navbar({ openNav }: Props) {
             {t("bookCall")}
           </a>
 
-          <button onClick={openNav} className="xl:hidden text-slate-900" aria-label="Open menu" type="button">
+          <button onClick={openNav} className="grid size-11 place-items-center xl:hidden text-slate-900" aria-label="Open menu" type="button">
             <HiBars3BottomRight className="w-7 h-7" />
           </button>
         </div>

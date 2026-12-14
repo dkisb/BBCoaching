@@ -14,12 +14,12 @@ import type { Messages } from "@/types/messages";
 export default function Home({ t }: { t: Messages }) {
   return (
     <>
-      <div id="home" className="overflow-hidden bg-white">
+      <div id="home" className="overflow-clip bg-white">
         <Hero t={t.hero} />
         <Debrief t={t.debrief} />
         <LapReplay t={t.replay} />
 
-        <section id="about" className="bg-white py-20 sm:py-28">
+        <section id="about" className="bg-white py-14 sm:py-20">
           <div className="section-container grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
             <About t={t.about} />
             <Resume t={t.resume} />

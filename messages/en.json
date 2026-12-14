@@ -14,10 +14,11 @@
     "replay": "Lap replay"
   },
   "hero": {
+    "replay": "Compare laps",
     "eyebrow": "Bertold Bors / Driver coaching",
     "title": "Find your",
     "titleHighlight": "next tenth",
-    "subtitle": "One-to-one coaching for karting and formula drivers. See where you lose time and what to try next.",
+    "subtitle": "One-to-one coaching for karting and formula drivers. Find where you lose time and what to try on your next lap.",
     "partnerPrefix": "Official partner",
     "readMore": "Request a free call",
     "stat1Title": "10+",
@@ -49,41 +50,38 @@
     ]
   },
   "replay": {
-    "eyebrow": "Inside the debrief",
+    "eyebrow": "Lap replay",
     "title": "One corner",
     "titleHighlight": "Two laps",
-    "intro": "Watch the gap between two laps change around the circuit. Blue shows where the second lap gains time. Red shows where it loses time. Select a zone to compare speed, throttle and brake up close.",
+    "intro": "Pick a corner to compare speed, braking and throttle. Blue shows where lap B gains time. Red shows where it falls behind.",
     "meta": "12 circuits / Simulated laps",
     "frameTitle": "Interactive lap replay"
   },
   "about": {
-    "eyebrow": "About Myself",
-    "title": "About",
-    "titleHighlight": "BB Coaching",
-    "paragraph1": "I'm Bertold, a motorsport performance analyst and driver development coach passionate about helping racing drivers reach their full potential. By combining telemetry analysis, race data insights, and real-world racing experience, I provide structured coaching that improves lap times, race craft, and driver consistency.",
-    "paragraph2": "My focus is driver development at every level of motorsport, from building strong foundations in junior categories to coaching experienced racers chasing wins. With a holistic approach that covers vehicle setup, data-driven performance reviews, and mental preparation, I give drivers the competitive edge they need to succeed.",
-    "stat1Title": "Over a decade",
-    "stat1Description": "In motorsports",
-    "stat2Title": "Data-Driven",
-    "stat2Description": "Analysis & Coaching",
-    "getInTouch": "Get in touch"
+    "eyebrow": "Your coach",
+    "title": "Bertold",
+    "titleHighlight": "Bors",
+    "paragraph1": "I coach karting and formula drivers, from juniors learning their lines to experienced racers chasing a podium. After each run, we compare what you felt behind the wheel with the data.",
+    "paragraph2": "If you’re losing time on corner exit, we’ll look back at the entry together. Your onboard video and data help us decide whether to try a different braking point, line or setup.",
+    "getInTouch": "Get in touch",
+    "imageAlt": "A red kart kicking up spray on a wet track"
   },
   "services": {
-    "eyebrow": "What I Offer",
-    "intro": "Structured, data-backed coaching built around the areas that move lap times the most.",
-    "title": "Helping drivers",
-    "titleHighlight": "achieve their full potential",
+    "eyebrow": "Coaching",
+    "intro": "We build the session around what you want to improve.",
+    "title": "What we work on",
+    "titleHighlight": "together",
     "performanceAnalysis": {
-      "name": "Performance Analysis",
-      "description": "I work with you to break down your driving, using data, video, and feedback to spot where you can improve. The goal is simple: help you find those extra tenths, gain consistency, and feel more confident on track."
+      "name": "Lap analysis",
+      "description": "We match your onboard footage to speed, throttle and brake traces to find where the gap opens and choose one change to test."
     },
     "vehicleSetup": {
-      "name": "Vehicle Setup",
-      "description": "Getting the car right for you makes all the difference. I'll help you adjust everything from suspension to tire pressures so the car matches your driving style and the conditions you are racing in."
+      "name": "Vehicle setup",
+      "description": "We use your feedback to adjust tyre pressures or suspension, then check how the car responds on the next run."
     },
     "mentalTraining": {
-      "name": "Mental Training",
-      "description": "Racing isn't just physical - it's mental too. I'll share tools and techniques that have helped me (and other drivers) stay focused, manage pressure, and keep a clear head when it matters most."
+      "name": "Mental preparation",
+      "description": "We practise ways to stay focused on the grid and bring your attention back to the next corner after a mistake."
     }
   },
   "resume": {
@@ -163,15 +161,31 @@
     }
   },
   "gallery": {
+    "open": "Enlarge photo",
+    "close": "Close photo",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "photos": [
+      "On the podium at the trophy ceremony",
+      "Karts through the corner",
+      "Bertold with a young driver before the start",
+      "A driver in the cockpit",
+      "Race trophy and certificate beside the kart",
+      "Blue and yellow helmet on the grid",
+      "Waiting for the start",
+      "Trophy held high at the Salzburgring",
+      "A walk through the paddock in Jesolo",
+      "Bertold and his driver at the circuit"
+    ],
     "eyebrow": "Behind the results",
     "title": "Trackside",
-    "intro": "A look at the races, podiums, and track days behind the results."
+    "intro": "From the paddock to the grid and the podium."
   },
   "contact": {
-    "title": "Schedule a call with me",
-    "titleHighlight": "to get started",
-    "description": "I'm always looking for new opportunities to work with drivers and teams.",
-    "descriptionHighlight": "If you have any questions or want to work with me, don't hesitate to contact me.",
+    "title": "Request a",
+    "titleHighlight": "free call",
+    "description": "Tell me what you drive and where you want to improve.",
+    "descriptionHighlight": "We’ll talk through your goals in a 15-minute call.",
     "email": "bors.bertold@gmail.com",
     "phone": "+36 30 171 8116",
     "location": "Budapest, Hungary",

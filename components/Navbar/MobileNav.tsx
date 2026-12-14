@@ -17,9 +17,9 @@ export default function MobileNav({ showNav, closeNav }: Props) {
 
   const navLinks = [
     { id: 1, url: "#home", label: t("home") },
-    { id: 2, url: "#about", label: t("about") },
-    { id: 3, url: "#services", label: t("services") },
-    { id: 4, url: "#replay", label: t("replay") },
+    { id: 2, url: "#replay", label: t("replay") },
+    { id: 3, url: "#about", label: t("about") },
+    { id: 4, url: "#services", label: t("services") },
     { id: 5, url: "#testimonials", label: t("testimonials") },
     { id: 6, url: "#gallery", label: t("gallery") },
     { id: 7, url: "#contact", label: t("contact") },
@@ -39,27 +39,27 @@ export default function MobileNav({ showNav, closeNav }: Props) {
   return (
     <div>
       <div
-        className={`fixed inset-0 ${navOpen} transform transition-all duration-500 z-[100002] bg-slate-950/40 w-full h-screen`}
+        className={`fixed inset-0 ${navOpen} transition-transform duration-300 motion-reduce:transition-none z-[100002] bg-slate-950/40 w-full h-screen`}
         onClick={closeNav}
         aria-hidden={!showNav}
       />
       <nav
         aria-label="Mobile"
-        className={`${navOpen} fixed justify-center flex flex-col h-full transform transition-all duration-500 delay-300 w-[80%] sm:w-[60%] bg-white text-slate-950 shadow-2xl space-y-6 z-[100005] right-0`}
+        className={`${navOpen} fixed inset-y-0 flex flex-col justify-safe-center overflow-y-auto py-16 transition-transform duration-300 motion-reduce:transition-none w-[90%] sm:w-[60%] bg-white text-slate-950 ${showNav ? "shadow-2xl" : ""} space-y-6 z-[100005] right-0`}
         role="dialog"
         aria-modal="true"
         inert={!showNav}
       >
         <button
           onClick={closeNav}
-          className="absolute top-[1.2rem] right-[1.4rem] sm:w-8 sm:h-8 w-6 h-6 text-slate-900"
+          className="absolute top-2 right-3 size-11 p-2 text-slate-900"
           aria-label="Close menu"
           type="button"
         >
           <CgClose className="w-full h-full" />
         </button>
 
-        <div className="px-12 mb-6">
+        <div className="px-6 sm:px-12 mb-6">
           <LanguageSwitcher variant="mobile" />
         </div>
 
@@ -75,7 +75,7 @@ export default function MobileNav({ showNav, closeNav }: Props) {
                 }}
                 className="block"
               >
-                <span className="w-fit ml-12 font-display text-3xl font-extrabold uppercase italic text-navy hover:text-brand sm:text-4xl">
+                <span className="w-fit ml-6 sm:ml-12 font-display text-3xl font-extrabold uppercase italic text-navy hover:text-brand sm:text-4xl">
                   {link.label}
                 </span>
               </a>
@@ -83,7 +83,7 @@ export default function MobileNav({ showNav, closeNav }: Props) {
           ))}
         </ul>
 
-        <div className="px-12 pt-4">
+        <div className="px-6 sm:px-12 pt-4">
           <a
             href="#contact"
             className="btn-race w-full"

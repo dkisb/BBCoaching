@@ -43,7 +43,7 @@ export default function Services({ t }: { t: ServicesTranslations }) {
   ];
 
   return (
-    <section id="services" className="py-20 sm:py-28">
+    <section id="services" className="py-14 sm:py-20">
       <div className="section-container flex flex-col items-center">
         <span className="section-eyebrow">{t.eyebrow}</span>
         <h2 className="mt-4 text-center section-heading">
@@ -51,7 +51,7 @@ export default function Services({ t }: { t: ServicesTranslations }) {
         </h2>
         <p className="mt-5 text-center text-slate-600 text-lg max-w-2xl">{t.intro}</p>
 
-        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-6 mt-14">
+        <div className="w-full grid grid-cols-1 lg:grid-cols-3 gap-6 mt-9">
           {servicesList.map((service, i) => (
             <AOSBlock key={service.id} animation="fade-up" delay={i * 100} className="h-full">
               <ServiceCard Icon={service.icon} name={service.name} description={service.description} />
