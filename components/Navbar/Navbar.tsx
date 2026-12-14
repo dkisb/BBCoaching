@@ -16,7 +16,7 @@ export default function Navbar({ openNav }: Props) {
   const t = useTranslations("nav");
   const [navBg, setNavBg] = useState(false);
 
-  const sections = ["replay", "about", "services", "gallery"] as const;
+  const sections = ["home", "about", "services", "gallery"] as const;
 
   useEffect(() => {
     const onScroll = () => setNavBg(window.scrollY > 90);
@@ -31,7 +31,7 @@ export default function Navbar({ openNav }: Props) {
         navBg ? "bg-white/90 backdrop-blur shadow-sm" : "bg-white"
       } duration-200 h-16 lg:h-20 z-[10000] fixed w-full border-b border-slate-200 text-slate-950`}
     >
-      <div className="section-container flex items-center h-full gap-8 xl:gap-14">
+      <div className="section-container flex h-full items-center lg:grid lg:grid-rows-1 lg:grid-cols-[1fr_auto_1fr]">
         <div className="flex items-center space-x-2">
           <a
             href="#home"
@@ -54,7 +54,7 @@ export default function Navbar({ openNav }: Props) {
         </div>
 
         <nav aria-label="Primary" className="hidden lg:flex items-center">
-          <ul className="flex items-center gap-6 xl:gap-9">
+          <ul className="flex items-center gap-4 xl:gap-9">
             {sections.map((section) => (
               <li key={section}>
                 <a
@@ -78,7 +78,7 @@ export default function Navbar({ openNav }: Props) {
           </div>
           <a
             href="#contact"
-            className="btn-race hidden h-11 px-7 text-xs sm:inline-flex"
+            className="btn-race hidden h-11 px-7 text-xs sm:inline-flex lg:max-xl:px-4"
             onClick={(e) => {
               e.preventDefault();
               smoothScrollTo("contact", { offset: -100, duration: 600 });
