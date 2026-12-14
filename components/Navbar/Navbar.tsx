@@ -16,15 +16,7 @@ export default function Navbar({ openNav }: Props) {
   const t = useTranslations("nav");
   const [navBg, setNavBg] = useState(false);
 
-  const navLinks = [
-    { id: 1, url: "#home", label: t("home") },
-    { id: 2, url: "#replay", label: t("replay") },
-    { id: 3, url: "#about", label: t("about") },
-    { id: 4, url: "#services", label: t("services") },
-    { id: 5, url: "#testimonials", label: t("testimonials") },
-    { id: 6, url: "#gallery", label: t("gallery") },
-    { id: 7, url: "#contact", label: t("contact") },
-  ];
+  const sections = ["replay", "about", "services", "gallery"] as const;
 
   useEffect(() => {
     const onScroll = () => setNavBg(window.scrollY > 90);
@@ -39,7 +31,7 @@ export default function Navbar({ openNav }: Props) {
         navBg ? "bg-white/90 backdrop-blur shadow-sm" : "bg-white"
       } duration-200 h-16 lg:h-20 z-[10000] fixed w-full border-b border-slate-200 text-slate-950`}
     >
-      <div className="section-container flex items-center h-full justify-between">
+      <div className="section-container flex items-center h-full gap-8 xl:gap-14">
         <div className="flex items-center space-x-2">
           <a
             href="#home"
@@ -48,7 +40,7 @@ export default function Navbar({ openNav }: Props) {
               smoothScrollTo("home", { offset: -100 });
             }}
             className="flex items-center w-24 sm:w-28"
-            aria-label="Go to home"
+            aria-label={t("home")}
           >
             <Image
               src="/images/logoDark.png"
@@ -61,27 +53,27 @@ export default function Navbar({ openNav }: Props) {
           </a>
         </div>
 
-        <nav aria-label="Primary" className="hidden xl:flex items-center">
-          <ul className="flex items-center gap-5 2xl:gap-7">
-            {navLinks.map((link) => (
-              <li key={link.id}>
+        <nav aria-label="Primary" className="hidden lg:flex items-center">
+          <ul className="flex items-center gap-6 xl:gap-9">
+            {sections.map((section) => (
+              <li key={section}>
                 <a
-                  href={link.url}
+                  href={`#${section}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    smoothScrollTo(link.url.slice(1), { offset: -100, duration: 600 });
+                    smoothScrollTo(section, { offset: -100, duration: 600 });
                   }}
-                  className="text-[0.8rem] font-extrabold uppercase tracking-[0.045em] text-slate-700 hover:text-brand transition-colors duration-200"
+                  className="inline-flex h-11 items-center whitespace-nowrap text-[0.8rem] font-extrabold uppercase tracking-[0.045em] text-slate-700 hover:text-brand transition-colors duration-200"
                 >
-                  {link.label}
+                  {t(section)}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="flex items-center space-x-3 sm:space-x-4">
-          <div className="hidden xl:block">
+        <div className="ml-auto flex items-center gap-3 xl:gap-6">
+          <div className="hidden lg:block">
             <LanguageSwitcher />
           </div>
           <a
@@ -96,7 +88,7 @@ export default function Navbar({ openNav }: Props) {
             {t("bookCall")}
           </a>
 
-          <button onClick={openNav} className="grid size-11 place-items-center xl:hidden text-slate-900" aria-label="Open menu" type="button">
+          <button onClick={openNav} className="grid size-11 place-items-center lg:hidden text-slate-900" aria-label="Open menu" type="button">
             <HiBars3BottomRight className="w-7 h-7" />
           </button>
         </div>

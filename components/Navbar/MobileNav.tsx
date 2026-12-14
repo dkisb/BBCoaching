@@ -60,7 +60,7 @@ export default function MobileNav({ showNav, closeNav }: Props) {
         </button>
 
         <div className="px-6 sm:px-12 mb-6">
-          <LanguageSwitcher variant="mobile" />
+          <LanguageSwitcher />
         </div>
 
         <ul>
