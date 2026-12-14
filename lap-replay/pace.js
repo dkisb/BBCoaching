@@ -76,7 +76,8 @@ function analyse(track){
  const path=document.createElementNS('http://www.w3.org/2000/svg','path');
  path.setAttribute('d',track.path);
  const len=path.getTotalLength(),step=track.length/N;
- const points=ids.map(i=>path.getPointAtLength(i*len/N));
+ // reverse: drive the outline backwards from the same start/finish point.
+ const points=ids.map(i=>path.getPointAtLength((track.reverse?(N-i)%N:i)*len/N));
  const va=profile(points,step,track);
  const marks=track.marks.map(([x,y])=>{
   const dist=i=>Math.hypot(points[i].x-x,points[i].y-y);

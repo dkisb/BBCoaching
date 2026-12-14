@@ -34,6 +34,7 @@ const themed = swap(page, [
   // The site starts playback when the replay scrolls into view, so it must not autoplay on load.
   ["choose(Number(el('track').value),true);", "choose(Number(el('track').value),false);"],
   ["#bdfd47", HIGHLIGHT],
+  ["#ffca56", HIGHLIGHT],
   ["#9eb7b7", "#a9bdd8"],
   ["#243b40", "#1b3558"],
   ["#587075", "#58739a"],
