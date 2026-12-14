@@ -44,14 +44,14 @@ export default function Contact({ t }: { t: ContactTranslations }) {
           <div className="mt-8 space-y-3">
             <a
               href={`mailto:${t.email}`}
-              className="flex items-center gap-3 surface-card px-5 py-4 hover:shadow-md"
+              className="flex items-center gap-3 surface-card px-5 py-4"
             >
               <Mail className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
               <p className="text-slate-800 font-medium">{t.email}</p>
             </a>
             <a
               href={`tel:${t.phone.replace(/\s+/g, "")}`}
-              className="flex items-center gap-3 surface-card px-5 py-4 hover:shadow-md"
+              className="flex items-center gap-3 surface-card px-5 py-4"
             >
               <Phone className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
               <p className="text-slate-800 font-medium">{t.phone}</p>

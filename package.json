@@ -4,8 +4,9 @@
   "private": true,
   "packageManager": "bun@1.3.8",
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "dev": "node lap-replay/build.mjs && next dev --turbopack",
+    "build": "node lap-replay/build.mjs && next build --turbopack",
+    "build:replay": "node lap-replay/build.mjs",
     "start": "next start",
     "lint": "eslint"
   },

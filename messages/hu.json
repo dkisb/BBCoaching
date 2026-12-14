@@ -10,23 +10,51 @@
 "testimonials": "Vélemények",
 "gallery": "Galéria",
 "contact": "Kapcsolat",
-"bookCall": "Időpont foglalás"
+"bookCall": "Időpont foglalás",
+"replay": "Körvisszajátszás"
 },
 "hero": {
-"eyebrow": "Professzionális Versenyzői Képzés",
-"title": "A jövő bajnokainak",
-"titleHighlight": "fejlesztése",
-"subtitle": "Helló! Bertold vagyok - a BB Coaching alapítója",
-"partnerPrefix": "",
-"partnerSuffix": "hivatalos partnere",
-"readMore": "Ingyenes konzultáció foglalása",
-"secondaryCta": "Szolgáltatások megtekintése",
+"eyebrow": "Bors Bertold / Versenyzői edzés",
+"title": "Találd meg a",
+"titleHighlight": "következő tizedet",
+"subtitle": "Személyre szabott edzés gokart- és formulaversenyzőknek. Megmutatom, hol veszítesz időt, és mit érdemes legközelebb kipróbálnod.",
+"partnerPrefix": "Hivatalos partner",
+"readMore": "Ingyenes hívás kérése",
 "stat1Title": "10+",
-"stat1Description": "Év a motorsportban",
-"stat2Title": "6+",
-"stat2Description": "Bajnoki eredmény",
-"stat3Title": "1-on-1",
-"stat3Description": "Személyre szabott edzés"
+"stat1Description": "Év a\nmotorsportban",
+"stat2Title": "F4",
+"stat2Description": "Versenyzői edző\nRenauer Motorsport",
+"stat3Title": "2024",
+"stat3Description": "Magyar gokartbajnok\nedzőként",
+"ctaNote": "15 perc · Kötelezettség nélkül",
+"imageAlt": "Bertold egy F4-es versenyzővel beszél a rajtrácson",
+"imageCaption": "FIA F4 CEZ / A rajtrácson"
+},
+"debrief": {
+"eyebrow": "A kiértékelés",
+"title": "Menetről menetre",
+"steps": [
+{
+"title": "Átnézzük a kört",
+"text": "Összevetjük az onboard videót és a telemetriát azzal, amit a volán mögött éreztél."
+},
+{
+"title": "Egy változtatást választunk",
+"text": "Kiválasztunk egy kanyart, vezetési mozdulatot vagy beállítást, amit a következő menetben kipróbálsz."
+},
+{
+"title": "Kipróbáljuk a pályán",
+"text": "A boxban összevetjük a meneteket, és eldöntjük, mit érdemes megtartani."
+}
+]
+},
+"replay": {
+"eyebrow": "A kiértékelés belülről",
+"title": "Egy kanyar",
+"titleHighlight": "Két kör",
+"intro": "Kövesd, hogyan változik két kör különbsége a pálya mentén. A sárga jelzi, hol nyer időt a második kör, a piros, hol veszít. Válassz egy szakaszt, és hasonlítsd össze közelről a sebességet, a gázt és a féket.",
+"meta": "12 pálya / Szimulált körök / Angol nyelvű",
+"frameTitle": "Interaktív körvisszajátszás"
 },
 "about": {
 "eyebrow": "Magamról",
@@ -57,12 +85,6 @@
 "name": "Mentális Edzés",
 "description": "A versenyzés nem csak fizikai - mentális is. Megosztok eszközöket és technikákat, amik segítettek nekem (és más versenyzőknek) koncentráltnak maradni, kezelni a nyomást és tiszta fejjel maradni, amikor a legjobban számít."
 }
-},
-"skills": {
-"performanceAnalysis": "Teljesítmény Elemzés",
-"vehicleSetup": "Jármű Beállítás",
-"dataVideoAnalysis": "Adat és Videó Elemzés",
-"driverDevelopment": "Versenyző Fejlesztés"
 },
 "resume": {
 "eyebrow": "Karrier és Eredmények",
@@ -141,8 +163,8 @@
 }
 },
 "gallery": {
-"eyebrow": "Pályán",
-"title": "Galéria",
+"eyebrow": "Az eredmények mögött",
+"title": "A pálya mellől",
 "intro": "Bepillantás a versenyekbe, dobogókba és pályanapokba az eredmények mögött."
 },
 "contact": {
@@ -170,6 +192,6 @@
 "footer": {
 "copyright": "Copyright © {year} BB Coaching. Minden jog fenntartva.",
 "tagline": "Adatvezérelt versenyzői edzés, hogy megtaláld a pályán rejlő minden tizedmásodpercet.",
-"cta": "Ingyenes konzultáció foglalása"
+"cta": "Ingyenes hívás kérése"
 }
 }

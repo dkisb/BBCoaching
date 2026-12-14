@@ -52,13 +52,12 @@ export default function About({ t }: Props) {
       <AboutClient ctaText={t.getInTouch} />
 
       <div className="relative mt-10 max-w-md">
-        <div className="absolute -inset-4 rounded-[2rem] bg-slate-50 -z-10" aria-hidden="true" />
-        <Image
+                <Image
           src="/images/about.jpg"
           alt={t.imageAlt ?? "About BB Coaching"}
           width={520}
           height={520}
-          className="rounded-2xl shadow-lg object-cover w-full"
+          className="object-cover w-full"
           style={{ height: "auto" }}
           priority={false}
         />

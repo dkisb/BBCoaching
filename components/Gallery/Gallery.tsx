@@ -32,11 +32,12 @@ export default function Gallery({ t }: { t: GalleryTranslations }) {
   }));
 
   return (
-    <section id="gallery" className="py-20 sm:py-28">
-      <div className="section-container flex flex-col items-center">
-        <span className="section-eyebrow">{t.eyebrow}</span>
-        <h2 className="mt-4 text-center section-heading">{t.title}</h2>
-        <p className="mt-5 text-center text-slate-600 text-lg max-w-2xl">{t.intro}</p>
+    <section id="gallery" className="relative overflow-hidden py-20 sm:py-28">
+      <div className="trackside-stripes pointer-events-none absolute inset-y-0 right-[6%] w-[14%]" aria-hidden="true" />
+      <div className="section-container relative">
+        <span className="race-label">{t.eyebrow}</span>
+        <h2 className="mt-4 section-heading text-white">{t.title}</h2>
+        <p className="mt-5 text-[#d5dfec] text-lg max-w-2xl">{t.intro}</p>
       </div>
       <GalleryCarouselClient items={items} />
     </section>

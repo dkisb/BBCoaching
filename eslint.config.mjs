@@ -11,5 +11,8 @@ export default defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vanilla browser scripts concatenated into public/lap-replay/index.html by lap-replay/build.mjs
+    "lap-replay/*.js",
+    "public/lap-replay/**",
   ]),
 ]);

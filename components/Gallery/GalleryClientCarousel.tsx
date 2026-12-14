@@ -67,7 +67,7 @@ export default function GalleryCarouselClient({
                   aria-label={`Open image ${i + 1}`}
                   style={{ background: "transparent", border: "none", padding: 0 }}
                 >
-                  <div className="relative w-full aspect-square overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                  <div className="relative w-full aspect-square overflow-hidden rounded-sm border border-white/10">
                     <Image
                       src={g.image}
                       alt={g.alt}

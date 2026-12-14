@@ -10,22 +10,51 @@
     "testimonials": "Testimonials",
     "gallery": "Gallery",
     "contact": "Contact",
-    "bookCall": "Book a call"
+    "bookCall": "Book a call",
+    "replay": "Lap replay"
   },
   "hero": {
-    "eyebrow": "Motorsport Performance Coaching",
-    "title": "Developing Champions",
-    "titleHighlight": "of the future",
-    "subtitle": "Hi! I'm Bertold - The Founder of BB Coaching",
-    "partnerPrefix": "Official Partner of",
-    "readMore": "Book a Free Discovery Call",
-    "secondaryCta": "View Services",
+    "eyebrow": "Bertold Bors / Driver coaching",
+    "title": "Find your",
+    "titleHighlight": "next tenth",
+    "subtitle": "One-to-one coaching for karting and formula drivers. See where you lose time and what to try next.",
+    "partnerPrefix": "Official partner",
+    "readMore": "Request a free call",
     "stat1Title": "10+",
-    "stat1Description": "Years in motorsport",
-    "stat2Title": "6+",
-    "stat2Description": "Championship results",
-    "stat3Title": "1-on-1",
-    "stat3Description": "Personalized coaching"
+    "stat1Description": "Years in\nmotorsport",
+    "stat2Title": "F4",
+    "stat2Description": "Driver coach\nRenauer Motorsport",
+    "stat3Title": "2024",
+    "stat3Description": "Hungarian karting\nchampion as coach",
+    "ctaNote": "15 minutes · No obligation",
+    "imageAlt": "Bertold talking to an F4 driver on the grid",
+    "imageCaption": "FIA F4 CEZ / On the grid"
+  },
+  "debrief": {
+    "eyebrow": "The debrief",
+    "title": "One run at a time",
+    "steps": [
+      {
+        "title": "Review the lap",
+        "text": "We compare your onboard video and telemetry with what you felt in the car."
+      },
+      {
+        "title": "Choose one change",
+        "text": "We isolate one corner, driving input or setup change to test on your next run."
+      },
+      {
+        "title": "Test it on track",
+        "text": "Back in the paddock, we compare the runs and decide what’s worth keeping."
+      }
+    ]
+  },
+  "replay": {
+    "eyebrow": "Inside the debrief",
+    "title": "One corner",
+    "titleHighlight": "Two laps",
+    "intro": "Watch the gap between two laps change around the circuit. Yellow shows where the second lap gains time. Red shows where it loses time. Select a zone to compare speed, throttle and brake up close.",
+    "meta": "12 circuits / Simulated laps",
+    "frameTitle": "Interactive lap replay"
   },
   "about": {
     "eyebrow": "About Myself",
@@ -56,12 +85,6 @@
       "name": "Mental Training",
       "description": "Racing isn't just physical - it's mental too. I'll share tools and techniques that have helped me (and other drivers) stay focused, manage pressure, and keep a clear head when it matters most."
     }
-  },
-  "skills": {
-    "performanceAnalysis": "Performance Analysis",
-    "vehicleSetup": "Vehicle Setup",
-    "dataVideoAnalysis": "Data and Video Analysis",
-    "driverDevelopment": "Driver Development"
   },
   "resume": {
     "eyebrow": "Career & Results",
@@ -140,8 +163,8 @@
     }
   },
   "gallery": {
-    "eyebrow": "On Track",
-    "title": "Gallery",
+    "eyebrow": "Behind the results",
+    "title": "Trackside",
     "intro": "A look at the races, podiums, and track days behind the results."
   },
   "contact": {
@@ -169,6 +192,6 @@
   "footer": {
     "copyright": "Copyright © {year} BB Coaching. All rights reserved.",
     "tagline": "Data-driven driver coaching to help you find every tenth on track.",
-    "cta": "Book a Free Discovery Call"
+    "cta": "Request a free call"
   }
 }
