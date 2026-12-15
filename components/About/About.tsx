@@ -17,7 +17,7 @@ type Props = {
 
 export default function About({ t }: Props) {
   return (
-    <div className="flex flex-col items-start">
+    <div className="flex flex-col items-start lg:sticky lg:top-24 lg:self-start">
       <span className="section-eyebrow">{t.eyebrow}</span>
       <h2 className="mt-4 section-heading text-[clamp(2.5rem,4.7vw,3.75rem)]">
         {t.title} <span className="text-brand">{t.titleHighlight}</span>
