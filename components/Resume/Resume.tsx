@@ -26,18 +26,26 @@ export type ResumeTranslations = {
     nationalChampion: { role: string; duration: string };
     worldChampionship: { role: string; duration: string };
     coachChampion: { role: string; duration: string; description?: string };
-    cee: { role: string; duration: string; description?: string };
-    cez: { role: string; duration: string; description?: string };
+    cee2026: { role: string; duration: string; description?: string };
+    cee2025: { role: string; duration: string; description?: string };
+    cez2026: { role: string; duration: string; description?: string };
+    cez2025: { role: string; duration: string; description?: string };
   };
 };
-
-const VISIBLE_COUNT = 4;
 
 export default function Resume({ t }: { t: ResumeTranslations }) {
   const [expanded, setExpanded] = useState(false);
 
-  // Ordered reverse-chronologically, work and achievements interleaved into one timeline
-  const timeline: TimelineItemProps[] = [
+  const featured: TimelineItemProps[] = [
+    {
+      type: "work",
+      tagLabel: t.tags.work,
+      role: t.jobs.coaching.role,
+      duration: t.jobs.coaching.duration,
+      description: t.jobs.coaching.description,
+      icon: "/images/logoDark.png",
+      imageAlt: "BB Coaching logo",
+    },
     {
       type: "work",
       tagLabel: t.tags.work,
@@ -50,26 +58,34 @@ export default function Resume({ t }: { t: ResumeTranslations }) {
     {
       type: "achievement",
       tagLabel: t.tags.achievement,
-      role: t.achievements.cee.role,
-      duration: t.achievements.cee.duration,
-      description: t.achievements.cee.description,
+      role: t.achievements.cez2026.role,
+      duration: t.achievements.cez2026.duration,
+      description: t.achievements.cez2026.description,
     },
     {
       type: "achievement",
       tagLabel: t.tags.achievement,
-      role: t.achievements.cez.role,
-      duration: t.achievements.cez.duration,
-      description: t.achievements.cez.description,
+      role: t.achievements.cee2026.role,
+      duration: t.achievements.cee2026.duration,
+      description: t.achievements.cee2026.description,
     },
     {
-      type: "work",
-      tagLabel: t.tags.work,
-      role: t.jobs.coaching.role,
-      duration: t.jobs.coaching.duration,
-      description: t.jobs.coaching.description,
-      icon: "/images/logoDark.png",
-      imageAlt: "BB Coaching logo",
+      type: "achievement",
+      tagLabel: t.tags.achievement,
+      role: t.achievements.cez2025.role,
+      duration: t.achievements.cez2025.duration,
+      description: t.achievements.cez2025.description,
     },
+    {
+      type: "achievement",
+      tagLabel: t.tags.achievement,
+      role: t.achievements.cee2025.role,
+      duration: t.achievements.cee2025.duration,
+      description: t.achievements.cee2025.description,
+    },
+  ];
+
+  const additional: TimelineItemProps[] = [
     {
       type: "achievement",
       tagLabel: t.tags.achievement,
@@ -115,9 +131,6 @@ export default function Resume({ t }: { t: ResumeTranslations }) {
     },
   ];
 
-  const recent = timeline.slice(0, VISIBLE_COUNT);
-  const earlier = timeline.slice(VISIBLE_COUNT);
-
   return (
     <>
       <div className="flex flex-col items-start">
@@ -126,13 +139,13 @@ export default function Resume({ t }: { t: ResumeTranslations }) {
           {t.title} <span className="text-brand">{t.titleHighlight}</span>
         </h2>
         <ol className="mt-6 flex w-full flex-1 flex-col">
-          {recent.map((item, index) => (
-            <li key={item.role} className="flex flex-auto last:flex-none">
-              <TimelineItem {...item} isLast={index === recent.length - 1} />
+          {featured.map((item, index) => (
+            <li key={`${item.role}-${item.duration}`} className="flex flex-auto last:flex-none">
+              <TimelineItem {...item} isLast={index === featured.length - 1} />
             </li>
           ))}
         </ol>
-        {earlier.length > 0 && (
+        {additional.length > 0 && (
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
@@ -156,8 +169,8 @@ export default function Resume({ t }: { t: ResumeTranslations }) {
           expanded && "grid"
         )}
       >
-        {earlier.map((item) => (
-          <li key={item.role}>
+        {additional.map((item) => (
+          <li key={`${item.role}-${item.duration}`}>
             <TimelineItem {...item} isLast />
           </li>
         ))}

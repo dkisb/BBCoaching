@@ -18,7 +18,7 @@
     "eyebrow": "Bertold Bors / Driver coaching",
     "title": "Find your",
     "titleHighlight": "next tenth",
-    "subtitle": "One-to-one coaching for karting and formula drivers. Find where you lose time and what to try on your next lap.",
+    "subtitle": "Taking drivers from the roots of their racing journey to winning championships. Find where you lose time and what to try on your next lap.",
     "partnerPrefix": "Official partner",
     "readMore": "Request a free call",
     "stat1Title": "10+",
@@ -134,15 +134,25 @@
         "duration": "2024",
         "description": "Won the Hungarian National Karting Championship in 2024 as a coach."
       },
-      "cee": {
+      "cee2026": {
+        "role": "CEE Karting European Championship 3rd place",
+        "duration": "2026",
+        "description": "Finished 3rd in the CEE Karting European Championship as a coach in the 2026 season."
+      },
+      "cee2025": {
         "role": "CEE Karting European Championship 3rd place",
         "duration": "2025",
-        "description": "Finished in the top 3 in the CEE Karting European Championship as a coach in 2025."
+        "description": "Finished 3rd in the CEE Karting European Championship as a coach in the 2025 season."
       },
-      "cez": {
+      "cez2026": {
+        "role": "FIA F4 CEZ Championship",
+        "duration": "2026",
+        "description": "Worked with Renauer Motorsport F4 Team in the FIA F4 CEZ Championship as a driver coach in the 2026 season."
+      },
+      "cez2025": {
         "role": "FIA F4 CEZ Championship",
         "duration": "2025",
-        "description": "Worked with Renauer Motorsport F4 Team in the FIA F4 CEZ Championship as a driver coach in 2025."
+        "description": "Worked with Renauer Motorsport F4 Team in the FIA F4 CEZ Championship as a driver coach in the 2025 season."
       }
     }
   },

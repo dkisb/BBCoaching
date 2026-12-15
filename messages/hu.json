@@ -18,7 +18,7 @@
 "eyebrow": "Bors Bertold / Versenyzői edzés",
 "title": "Találd meg a",
 "titleHighlight": "következő tizedet",
-"subtitle": "Egyéni edzés gokart- és formulaversenyzőknek. Megkeressük, hol veszítesz időt, és mit próbálj ki a következő körben.",
+"subtitle": "Versenyzőket kísérek a pályafutásuk kezdetétől a bajnoki győzelemig. Megkeressük, hol veszítesz időt, és mit próbálj ki a következő körben.",
 "partnerPrefix": "Hivatalos partner",
 "readMore": "Ingyenes hívás kérése",
 "stat1Title": "10+",
@@ -134,15 +134,25 @@
 "duration": "2024",
 "description": "Megnyertem a Magyar Országos Gokart Bajnokságot 2024-ben edzőként."
 },
-"cee": {
+"cee2026": {
+"role": "CEE Gokart Európa Bajnokság 3. hely",
+"duration": "2026",
+"description": "Edzőként a 3. helyen végeztem a CEE Gokart Európa Bajnokságon a 2026-os szezonban."
+},
+"cee2025": {
 "role": "CEE Gokart Európa Bajnokság 3. hely",
 "duration": "2025",
-"description": "Az első háromban végeztem a CEE Gokart Európa Bajnokságon edzőként 2025-ben."
+"description": "Edzőként a 3. helyen végeztem a CEE Gokart Európa Bajnokságon a 2025-ös szezonban."
 },
-"cez": {
+"cez2026": {
+"role": "FIA F4 CEZ Bajnokság",
+"duration": "2026",
+"description": "A Renauer Motorsport F4 Csapatban versenyzői edzőként dolgoztam az FIA F4 CEZ Bajnokságban a 2026-os szezonban."
+},
+"cez2025": {
 "role": "FIA F4 CEZ Bajnokság",
 "duration": "2025",
-"description": "A Renauer Motorsport F4 Csapatban dolgoztam az FIA F4 CEZ Bajnokságban 2025-ben ."
+"description": "A Renauer Motorsport F4 Csapatban versenyzői edzőként dolgoztam az FIA F4 CEZ Bajnokságban a 2025-ös szezonban."
 }
 }
 },
