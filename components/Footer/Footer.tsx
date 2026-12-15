@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { PiPhone } from "react-icons/pi";
-import { Button } from "@/components/ui/button";
 import { ContactList } from "@/constant/constants";
 
 type FooterProps = {
@@ -9,6 +8,7 @@ type FooterProps = {
     home?: string;
     about?: string;
     services?: string;
+    replay?: string;
     testimonials?: string;
     gallery?: string;
     contact?: string;
@@ -24,13 +24,14 @@ export default function Footer({ footer, nav, contact }: FooterProps) {
     { href: "#home", label: nav?.home },
     { href: "#about", label: nav?.about },
     { href: "#services", label: nav?.services },
+    { href: "#replay", label: nav?.replay },
     { href: "#testimonials", label: nav?.testimonials },
     { href: "#gallery", label: nav?.gallery },
     { href: "#contact", label: nav?.contact },
   ].filter((l): l is { href: string; label: string } => Boolean(l.label));
 
   return (
-    <footer className="bg-slate-950 text-white">
+    <footer className="bg-navy-deep text-white">
       <div className="section-container py-14 grid grid-cols-1 md:grid-cols-[1.4fr_1fr_1fr] gap-10 md:items-center">
         <div>
           <Image
@@ -66,16 +67,10 @@ export default function Footer({ footer, nav, contact }: FooterProps) {
         ) : null}
 
         <div className="flex flex-col items-start md:items-end gap-4 md:justify-self-end">
-          <Button
-            asChild
-            size="lg"
-            className="rounded-lg bg-brand text-brand-foreground hover:bg-brand/90"
-          >
-            <a href="#contact">
-              <PiPhone className="w-4 h-4" />
-              <span>{footer.cta}</span>
-            </a>
-          </Button>
+          <a href="#contact" className="btn-race">
+            <PiPhone className="w-4 h-4" aria-hidden="true" />
+            {footer.cta}
+          </a>
           <div className="flex items-center gap-3">
             {ContactList.map((item) => (
               <a

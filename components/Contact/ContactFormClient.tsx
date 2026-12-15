@@ -4,7 +4,6 @@
 import { useState, useEffect } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { Button } from "@/components/ui/button";
 
 type FormT = {
   name: string;
@@ -21,7 +20,7 @@ type FormT = {
 };
 
 const inputClass =
-  "px-4 py-3.5 bg-white border border-slate-200 text-slate-900 outline-none rounded-lg w-full placeholder:text-slate-400 focus:ring-2 focus:ring-brand focus:border-brand transition-shadow";
+  "px-4 py-3.5 bg-white border border-slate-200 text-slate-900 outline-none rounded-sm w-full placeholder:text-slate-600 focus:ring-2 focus:ring-brand focus:border-brand transition-shadow";
 
 export default function ContactFormClient({ t }: { t: FormT }) {
   const [name, setName] = useState("");
@@ -82,7 +81,7 @@ export default function ContactFormClient({ t }: { t: FormT }) {
     <div
       data-aos="zoom-in"
       data-aos-anchor-placement="top-center"
-      className="md:p-10 p-6 surface-card"
+      className="p-5 sm:p-8 surface-card border-t-4 border-t-brand"
     >
       <form onSubmit={handleSubmit} noValidate>
         <label className="sr-only" htmlFor="name">
@@ -136,14 +135,9 @@ export default function ContactFormClient({ t }: { t: FormT }) {
           className={`${inputClass} mt-4 h-[10rem] resize-none`}
         />
 
-        <Button
-          type="submit"
-          disabled={loading}
-          size="lg"
-          className="mt-6 w-full sm:w-auto rounded-lg bg-brand text-brand-foreground hover:bg-brand/90 h-12 px-10 text-base"
-        >
+        <button type="submit" disabled={loading} className="btn-race mt-6 w-full sm:w-auto sm:px-12">
           {loading ? t.sending : t.send}
-        </Button>
+        </button>
 
         <p className="mt-4 text-sm text-slate-500">{t.trustNote}</p>
 

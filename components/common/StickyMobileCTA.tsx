@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { PiPhone } from "react-icons/pi";
-import { Button } from "@/components/ui/button";
 import { smoothScrollTo } from "@/helper";
 
 export default function StickyMobileCTA() {
@@ -11,34 +10,38 @@ export default function StickyMobileCTA() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > window.innerHeight * 0.6);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    // Keep booking available in the reading sections without covering interactive controls.
+    const clearAreas = document.querySelectorAll("#hero, #replay, #gallery, #contact, footer");
+    const inView = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target);
+        else inView.delete(entry.target);
+      }
+      setVisible(inView.size === 0);
+    });
+    clearAreas.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   return (
     <div
+      inert={!visible}
       className={`lg:hidden fixed inset-x-0 bottom-0 z-[9999] p-3 bg-white/95 backdrop-blur border-t border-slate-200 transition-transform duration-300 ${
         visible ? "translate-y-0" : "translate-y-full"
       }`}
     >
-      <Button
-        asChild
-        size="lg"
-        className="w-full rounded-lg bg-brand text-brand-foreground hover:bg-brand/90 h-12"
+      <a
+        href="#contact"
+        className="btn-race w-full"
+        onClick={(e) => {
+          e.preventDefault();
+          smoothScrollTo("contact", { offset: -100, duration: 600 });
+        }}
       >
-        <a
-          href="#contact"
-          onClick={(e) => {
-            e.preventDefault();
-            smoothScrollTo("contact", { offset: -100, duration: 600 });
-          }}
-        >
-          <PiPhone className="w-4 h-4" />
-          <span>{t("bookCall")}</span>
-        </a>
-      </Button>
+        <PiPhone className="w-4 h-4" aria-hidden="true" />
+        {t("bookCall")}
+      </a>
     </div>
   );
 }

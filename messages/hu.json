@@ -10,63 +10,83 @@
 "testimonials": "Vélemények",
 "gallery": "Galéria",
 "contact": "Kapcsolat",
-"bookCall": "Időpont foglalás"
+"bookCall": "Időpont foglalás",
+"replay": "Körvisszajátszás"
 },
 "hero": {
-"eyebrow": "Professzionális Versenyzői Képzés",
-"title": "A jövő bajnokainak",
-"titleHighlight": "fejlesztése",
-"subtitle": "Helló! Bertold vagyok - a BB Coaching alapítója",
-"partnerPrefix": "",
-"partnerSuffix": "hivatalos partnere",
-"readMore": "Ingyenes konzultáció foglalása",
-"secondaryCta": "Szolgáltatások megtekintése",
+"replay": "Két kör összevetése",
+"eyebrow": "Bors Bertold / Versenyzői edzés",
+"title": "Találd meg a",
+"titleHighlight": "következő tizedet",
+"subtitle": "Egyéni edzés gokart- és formulaversenyzőknek. Megkeressük, hol veszítesz időt, és mit próbálj ki a következő körben.",
+"partnerPrefix": "Hivatalos partner",
+"readMore": "Ingyenes hívás kérése",
 "stat1Title": "10+",
-"stat1Description": "Év a motorsportban",
-"stat2Title": "6+",
-"stat2Description": "Bajnoki eredmény",
-"stat3Title": "1-on-1",
-"stat3Description": "Személyre szabott edzés"
+"stat1Description": "Év a\nmotorsportban",
+"stat2Title": "F4",
+"stat2Description": "Versenyzői edző\nRenauer Motorsport",
+"stat3Title": "2024",
+"stat3Description": "Magyar gokartbajnok\nedzőként",
+"ctaNote": "15 perc · Kötelezettség nélkül",
+"imageAlt": "Bertold egy F4-es versenyzővel beszél a rajtrácson",
+"imageCaption": "FIA F4 CEZ / A rajtrácson"
+},
+"debrief": {
+"eyebrow": "A kiértékelés",
+"title": "Menetről menetre",
+"steps": [
+{
+"title": "Átnézzük a kört",
+"text": "Összevetjük az onboard videót és a telemetriát azzal, amit a volán mögött éreztél."
+},
+{
+"title": "Egy változtatást választunk",
+"text": "Kiválasztunk egy kanyart, vezetési mozdulatot vagy beállítást, amit a következő menetben kipróbálsz."
+},
+{
+"title": "Kipróbáljuk a pályán",
+"text": "A boxban összevetjük a meneteket, és eldöntjük, mit érdemes megtartani."
+}
+]
+},
+"replay": {
+"eyebrow": "Körök összevetése",
+"title": "Egy kanyar",
+"titleHighlight": "Két kör",
+"intro": "Válassz egy szakaszt, és nézd meg, hol fékezett vagy adott gázt a versenyző. A kék a második körben nyert időt jelzi, a piros az időveszteséget.",
+"meta": "12 pálya / Szimulált körök / Angol nyelvű",
+"frameTitle": "Interaktív körvisszajátszás"
 },
 "about": {
-"eyebrow": "Magamról",
-"title": "A",
-"titleHighlight": "BB Coaching-ról",
-"paragraph1": "Bertold vagyok, országos bajnok és driver coach, aki szenvedélyesen segíti a versenyzőket teljes potenciáljuk elérésében. A telemetria elemzés, verseny adatok és valós versenyzési tapasztalat kombinálásával strukturált edzést nyújtok, ami javítja a köridőket, versenyképességet és a versenyző következetességét.",
-"paragraph2": "A fókuszom a versenyzők fejlesztése a motorsport minden szintjén. Az erős alapok lefektetésétől a junior kategóriától, egészen a tapasztalt versenyzők győzelemért való hajszáig. Egy holisztikus megközelítéssel, ami magában foglalja a jármű beállítását, adatelemzést valamint értékelést és mentális felkészítést, megadom a versenyzőknek azt a előnyt, amivel elérhetnek a dobogó legfelső fokára.",
-"stat1Title": "Több mint egy évtized",
-"stat1Description": "A motorsportban",
-"stat2Title": "Adatvezérelt",
-"stat2Description": "Elemzés és Edzés",
-"getInTouch": "Lépj kapcsolatba"
+"eyebrow": "Az edződ",
+"title": "Bors",
+"titleHighlight": "Bertold",
+"paragraph1": "Gokartosokkal és formulaversenyzőkkel dolgozom, a junioroktól a tapasztalt pilótákig. A menet után összevetjük az adatokat azzal, amit a volán mögött éreztél.",
+"paragraph2": "Ha például egy kanyar kijáratán időt veszítesz, együtt nézzük vissza a felvételt és az adatokat. Így eldönthetjük, hogy a fékezésen, az íven vagy a beállításon érdemes változtatni.",
+"getInTouch": "Lépj kapcsolatba",
+"imageAlt": "Piros gokart egy esős pályán"
 },
 "services": {
-"eyebrow": "Amit Kínálok",
-"intro": "Strukturált, adatvezérelt edzés azokra a területekre fókuszálva, amik a legtöbbet számítanak a köridőben.",
-"title": "Segítek a versenyzőknek",
-"titleHighlight": "elérni teljes potenciáljukat",
+"eyebrow": "Edzés",
+"intro": "Az edzést ahhoz igazítjuk, amiben fejlődni szeretnél.",
+"title": "Min dolgozunk",
+"titleHighlight": "együtt",
 "performanceAnalysis": {
-"name": "Teljesítmény Elemzés",
-"description": "Veled dolgozom, hogy részletesen elemezem a vezetésedet, adatokat, videót és a visszajelzésedet használva, hogy megtaláljam, hol tudsz még fejlődni. A cél egyszerű: segítek megtalálni azokat az extra tizedeket, tapasztalatot nyerni és magabiztosabbnak érezni magad a pályán."
+"name": "Körelemzés",
+"description": "Összevetjük a fedélzeti videót a sebesség-, gáz- és fékadatokkal. Megkeressük, hol nyerhetsz időt, majd kipróbálunk egy változtatást."
 },
 "vehicleSetup": {
-"name": "Jármű Beállítás",
-"description": "Az autó helyes beállítása mindent megváltoztat. Segítek beállítani mindent a felfüggesztéstől a gumiabroncs nyomásig, hogy az autó illeszkedjen a vezetési stílusodhoz és az optimális körülményekhez."
+"name": "Járműbeállítás",
+"description": "A visszajelzéseid alapján módosítunk például a guminyomáson vagy a futóművön. A következő menetben megnézzük, hogyan reagál a jármű."
 },
 "mentalTraining": {
-"name": "Mentális Edzés",
-"description": "A versenyzés nem csak fizikai - mentális is. Megosztok eszközöket és technikákat, amik segítettek nekem (és más versenyzőknek) koncentráltnak maradni, kezelni a nyomást és tiszta fejjel maradni, amikor a legjobban számít."
+"name": "Mentális felkészülés",
+"description": "Gyakoroljuk, hogyan őrizd meg a figyelmedet rajt előtt, és hogyan koncentrálj újra a következő kanyarra egy hiba után."
 }
 },
-"skills": {
-"performanceAnalysis": "Teljesítmény Elemzés",
-"vehicleSetup": "Jármű Beállítás",
-"dataVideoAnalysis": "Adat és Videó Elemzés",
-"driverDevelopment": "Versenyző Fejlesztés"
-},
 "resume": {
-"eyebrow": "Karrier és Eredmények",
-"title": "Tapasztalat",
+"eyebrow": "Idővonal",
+"title": "Karrier",
 "titleHighlight": "és Eredmények",
 "tags": {
 "work": "Munka",
@@ -141,15 +161,31 @@
 }
 },
 "gallery": {
-"eyebrow": "Pályán",
-"title": "Galéria",
-"intro": "Bepillantás a versenyekbe, dobogókba és pályanapokba az eredmények mögött."
+"open": "Kép megnyitása",
+"close": "Bezárás",
+"previous": "Előző kép",
+"next": "Következő kép",
+"photos": [
+"Díjátadó a dobogón",
+"Gokartok a kanyarban",
+"Bertold egy fiatal gokartossal a rajt előtt",
+"Sisakos versenyző a pilótafülkében",
+"Trófea és oklevél a gokart mellett",
+"Kék-sárga sisak a rajtrácson",
+"A rajtra várva",
+"Magasba emelt trófea a Salzburgringen",
+"Séta a depóban Jesolóban",
+"Bertold és versenyzője a pálya mellett"
+],
+"eyebrow": "Az eredmények mögött",
+"title": "A pálya mellől",
+"intro": "Pillanatok a depóból, a rajtrácsról és a dobogóról."
 },
 "contact": {
-"title": "Foglalj időpontot velem",
-"titleHighlight": "hogy elkezdhessük",
-"description": "Mindig keresek új lehetőségeket, hogy versenyzőkkel és csapatokkal dolgozhassak.",
-"descriptionHighlight": "Ha bármilyen kérdésed van, vagy dolgozni szeretnél velem, ne habozz kapcsolatba lépni.",
+"title": "Beszéljünk",
+"titleHighlight": "a céljaidról",
+"description": "Írd meg, mivel versenyzel és min szeretnél javítani.",
+"descriptionHighlight": "Az első 15 perces beszélgetés ingyenes.",
 "email": "bors.bertold@gmail.com",
 "phone": "+36 30 171 8116",
 "location": "Budapest, Magyarország",
@@ -170,6 +206,6 @@
 "footer": {
 "copyright": "Copyright © {year} BB Coaching. Minden jog fenntartva.",
 "tagline": "Adatvezérelt versenyzői edzés, hogy megtaláld a pályán rejlő minden tizedmásodpercet.",
-"cta": "Ingyenes konzultáció foglalása"
+"cta": "Ingyenes hívás kérése"
 }
 }

@@ -6,7 +6,6 @@ import { PiPhone } from "react-icons/pi";
 import { useTranslations } from "next-intl";
 import { smoothScrollTo } from "../../helper";
 import LanguageSwitcher from "@/components/LanguageSwitcher/LanguageSwitcher";
-import { Button } from "@/components/ui/button";
 
 type Props = {
   showNav: boolean;
@@ -18,11 +17,12 @@ export default function MobileNav({ showNav, closeNav }: Props) {
 
   const navLinks = [
     { id: 1, url: "#home", label: t("home") },
-    { id: 2, url: "#about", label: t("about") },
-    { id: 3, url: "#services", label: t("services") },
-    { id: 4, url: "#testimonials", label: t("testimonials") },
-    { id: 5, url: "#gallery", label: t("gallery") },
-    { id: 6, url: "#contact", label: t("contact") },
+    { id: 2, url: "#replay", label: t("replay") },
+    { id: 3, url: "#about", label: t("about") },
+    { id: 4, url: "#services", label: t("services") },
+    { id: 5, url: "#testimonials", label: t("testimonials") },
+    { id: 6, url: "#gallery", label: t("gallery") },
+    { id: 7, url: "#contact", label: t("contact") },
   ];
 
   const navOpen = showNav ? "translate-x-0" : "translate-x-[100%]";
@@ -39,28 +39,28 @@ export default function MobileNav({ showNav, closeNav }: Props) {
   return (
     <div>
       <div
-        className={`fixed inset-0 ${navOpen} transform transition-all duration-500 z-[100002] bg-slate-950/40 w-full h-screen`}
+        className={`fixed inset-0 ${navOpen} transition-transform duration-300 motion-reduce:transition-none z-[100002] bg-slate-950/40 w-full h-screen`}
         onClick={closeNav}
         aria-hidden={!showNav}
       />
       <nav
         aria-label="Mobile"
-        className={`${navOpen} fixed justify-center flex flex-col h-full transform transition-all duration-500 delay-300 w-[80%] sm:w-[60%] bg-white shadow-2xl space-y-6 z-[100005] right-0`}
+        className={`${navOpen} fixed inset-y-0 flex flex-col justify-safe-center overflow-y-auto py-16 transition-transform duration-300 motion-reduce:transition-none w-[90%] sm:w-[60%] bg-white text-slate-950 ${showNav ? "shadow-2xl" : ""} space-y-6 z-[100005] right-0`}
         role="dialog"
         aria-modal="true"
         inert={!showNav}
       >
         <button
           onClick={closeNav}
-          className="absolute top-[1.2rem] right-[1.4rem] sm:w-8 sm:h-8 w-6 h-6 text-slate-900"
+          className="absolute top-2 right-3 size-11 p-2 text-slate-900"
           aria-label="Close menu"
           type="button"
         >
           <CgClose className="w-full h-full" />
         </button>
 
-        <div className="px-12 mb-6">
-          <LanguageSwitcher variant="mobile" />
+        <div className="px-6 sm:px-12 mb-6">
+          <LanguageSwitcher />
         </div>
 
         <ul>
@@ -75,7 +75,7 @@ export default function MobileNav({ showNav, closeNav }: Props) {
                 }}
                 className="block"
               >
-                <span className="text-slate-900 w-fit text-xl ml-12 border-b-2 border-transparent hover:border-brand sm:text-2xl font-medium">
+                <span className="w-fit ml-6 sm:ml-12 font-display text-3xl font-extrabold uppercase italic text-navy hover:text-brand sm:text-4xl">
                   {link.label}
                 </span>
               </a>
@@ -83,24 +83,19 @@ export default function MobileNav({ showNav, closeNav }: Props) {
           ))}
         </ul>
 
-        <div className="px-12 pt-4">
-          <Button
-            asChild
-            size="lg"
-            className="w-full rounded-lg bg-brand text-brand-foreground hover:bg-brand/90"
+        <div className="px-6 sm:px-12 pt-4">
+          <a
+            href="#contact"
+            className="btn-race w-full"
+            onClick={(e) => {
+              e.preventDefault();
+              smoothScrollTo("contact", { offset: -80, duration: 500 });
+              closeNav();
+            }}
           >
-            <a
-              href="#contact"
-              onClick={(e) => {
-                e.preventDefault();
-                smoothScrollTo("contact", { offset: -80, duration: 500 });
-                closeNav();
-              }}
-            >
-              <PiPhone className="w-5 h-5" />
-              <span>{t("bookCall")}</span>
-            </a>
-          </Button>
+            <PiPhone className="w-5 h-5" aria-hidden="true" />
+            {t("bookCall")}
+          </a>
         </div>
       </nav>
     </div>

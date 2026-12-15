@@ -22,7 +22,7 @@ export default function TestimonialCard({
   return (
     <Card
       size="sm"
-      className="h-[300px] rounded-2xl ring-0 border border-slate-200 bg-white shadow-sm hover:shadow-md transition-shadow flex flex-col"
+      className="h-[300px] rounded-sm ring-0 border border-slate-200 border-t-2 border-t-brand bg-white transition-colors hover:border-slate-300 flex flex-col"
       aria-label={`Testimonial by ${name}`}
     >
       <CardHeader>

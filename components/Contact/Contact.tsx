@@ -27,7 +27,7 @@ export type ContactTranslations = {
 
 export default function Contact({ t }: { t: ContactTranslations }) {
   return (
-    <section id="contact" className="py-20 sm:py-28">
+    <section id="contact" className="py-14 sm:py-20">
       <div className="section-container grid grid-cols-1 lg:grid-cols-2 gap-12">
         {/* text content */}
         <div>
@@ -41,22 +41,22 @@ export default function Contact({ t }: { t: ContactTranslations }) {
             <span className="font-semibold text-slate-950">{t.descriptionHighlight}</span>
           </p>
 
-          <div className="mt-8 space-y-3">
+          <div className="mt-6 space-y-2">
             <a
               href={`mailto:${t.email}`}
-              className="flex items-center gap-3 surface-card px-5 py-4 hover:shadow-md"
+              className="flex items-center gap-3 py-2 text-sm sm:text-base"
             >
               <Mail className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
               <p className="text-slate-800 font-medium">{t.email}</p>
             </a>
             <a
               href={`tel:${t.phone.replace(/\s+/g, "")}`}
-              className="flex items-center gap-3 surface-card px-5 py-4 hover:shadow-md"
+              className="flex items-center gap-3 py-2 text-sm sm:text-base"
             >
               <Phone className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
               <p className="text-slate-800 font-medium">{t.phone}</p>
             </a>
-            <div className="flex items-center gap-3 surface-card px-5 py-4">
+            <div className="flex items-center gap-3 py-2 text-sm sm:text-base">
               <MapPin className="w-5 h-5 text-brand shrink-0" aria-hidden="true" />
               <p className="text-slate-800 font-medium">{t.location}</p>
             </div>

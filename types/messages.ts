@@ -1,5 +1,7 @@
 // types/messages.ts
-import type { HeroTranslations, SkillsTranslations } from "@/components/Hero/Hero";
+import type { HeroTranslations } from "@/components/Hero/Hero";
+import type { DebriefTranslations } from "@/components/Debrief/Debrief";
+import type { ReplayTranslations } from "@/components/LapReplay/LapReplay";
 import type { AboutTranslations } from "@/components/About/About";
 import type { ResumeTranslations } from "@/components/Resume/Resume";
 import type { ServicesTranslations } from "@/components/Services/Services";
@@ -18,13 +20,15 @@ export type Messages = {
     services: string;
     testimonials: string;
     gallery: string;
+    replay: string;
     contact: string;
     bookCall: string;
   };
   hero: HeroTranslations;
+  debrief: DebriefTranslations;
+  replay: ReplayTranslations;
   about: AboutTranslations;
   services: ServicesTranslations;
-  skills: SkillsTranslations;
   resume: ResumeTranslations;
   testimonials: TestimonialsTranslations;
   gallery: GalleryTranslations;

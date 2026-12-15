@@ -1,60 +1,37 @@
 // components/Hero/HeroClient.tsx
 "use client";
 
-import { useEffect } from "react";
-import AOS from "aos";
-import "aos/dist/aos.css";
+import { ArrowUpRight, CirclePlay } from "lucide-react";
 import { smoothScrollTo } from "@/helper";
-import { Button } from "@/components/ui/button";
 
 type Props = {
   ctaText: string;
-  secondaryCtaText: string;
+  note: string;
+  replay: string;
 };
 
-export default function HeroClient({ ctaText, secondaryCtaText }: Props) {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      easing: "ease",
-      once: true,
-      anchorPlacement: "top-bottom",
-    });
-  }, []);
-
+export default function HeroClient({ ctaText, note, replay }: Props) {
   return (
-    <div data-aos="fade-up" className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full max-w-md sm:max-w-none">
-      <Button
-        asChild
-        size="lg"
-        className="rounded-lg bg-brand text-brand-foreground hover:bg-brand/90 h-12 px-8 text-base"
+    <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
+      <a
+        href="#contact"
+        className="btn-race h-13 px-6 text-xs sm:text-sm"
+        onClick={(e) => {
+          e.preventDefault();
+          smoothScrollTo("contact", { offset: -100, duration: 800 });
+        }}
       >
-        <a
-          href="#contact"
-          onClick={(e) => {
-            e.preventDefault();
-            smoothScrollTo("contact", { offset: -100, duration: 800 });
-          }}
-        >
-          {ctaText}
-        </a>
-      </Button>
-      <Button
-        asChild
-        variant="outline"
-        size="lg"
-        className="rounded-lg border-slate-300 h-12 px-8 text-base"
+        {ctaText}
+        <ArrowUpRight className="size-5" aria-hidden="true" />
+      </a>
+      <a
+        href="#replay"
+        className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-brand-ink hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        <a
-          href="#services"
-          onClick={(e) => {
-            e.preventDefault();
-            smoothScrollTo("services", { offset: -100, duration: 800 });
-          }}
-        >
-          {secondaryCtaText}
-        </a>
-      </Button>
+        <CirclePlay className="size-5" aria-hidden="true" />
+        {replay}
+      </a>
+      <small className="basis-full text-sm font-medium text-slate-600">{note}</small>
     </div>
   );
 }

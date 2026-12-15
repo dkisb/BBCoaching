@@ -1,6 +1,6 @@
 // app/[locale]/layout.tsx
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Barlow_Condensed, Manrope } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
@@ -11,9 +11,16 @@ import ResponsiveNav from "@/components/Navbar/ResponsiveNav";
 import Footer from "@/components/Footer/Footer";
 import { SITE_NAME, SITE_URL, localeAlternates, localeUrl } from "@/lib/site";
 
-const font = Inter({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
-  subsets: ["latin"],
+const bodyFont = Manrope({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-manrope",
+});
+
+const displayFont = Barlow_Condensed({
+  weight: "800",
+  style: ["normal", "italic"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-barlow",
 });
 
 // Localized metadata per locale (uses next-intl messages)
@@ -78,7 +85,7 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} data-scroll-behavior="smooth">
-      <body className={`${font.className} antialiased bg-white`}>
+      <body className={`${bodyFont.variable} ${displayFont.variable} font-sans antialiased bg-white`}>
         <NextIntlClientProvider locale={locale} messages={messages}>
           <ResponsiveNav />
           {children}

@@ -1,44 +1,44 @@
-import GalleryCarouselClient from "./GalleryClientCarousel";
+import corner from "@/public/images/martinka2.jpeg";
+import grid from "@/public/images/markusz.jpeg";
+import podium from "@/public/images/rx2.jpg";
+import cockpit from "@/public/images/kika.jpeg";
+import trophy from "@/public/images/world-champs.jpg";
+import helmet from "@/public/images/szoke-m.jpeg";
+import portrait from "@/public/images/martin-head.jpeg";
+import salzburgring from "@/public/images/shranziGallery.jpg";
+import paddock from "@/public/images/jesoloMartinka.webp";
+import jesolo from "@/public/images/jesoloMartinka2.jpg";
+import GalleryClient from "./GalleryClient";
 
 export type GalleryTranslations = {
   eyebrow: string;
   title: string;
   intro: string;
+  open: string;
+  close: string;
+  previous: string;
+  next: string;
+  photos: string[];
 };
 
-type GalleryItem = {
-  id: number;
-  image: string;
-  alt?: string;
-};
+const photos = [
+  { id: 2, image: corner },
+  { id: 3, image: grid },
+  { id: 1, image: podium },
+  { id: 7, image: portrait },
+  { id: 5, image: trophy },
+  { id: 6, image: helmet },
+  { id: 4, image: cockpit },
+  { id: 8, image: salzburgring },
+  { id: 9, image: paddock },
+  { id: 10, image: jesolo },
+];
 
 export default function Gallery({ t }: { t: GalleryTranslations }) {
-  const GalleryList: GalleryItem[] = [
-    { id: 1, image: "/images/rx2.jpg" },
-    { id: 2, image: "/images/martinka2.jpeg" },
-    { id: 3, image: "/images/markusz.jpeg" },
-    { id: 4, image: "/images/kika.jpeg" },
-    { id: 5, image: "/images/world-champs.jpg" },
-    { id: 6, image: "/images/szoke-m.jpeg" },
-    { id: 7, image: "/images/martin-head.jpeg" },
-    { id: 8, image: "/images/shranziGallery.jpg" },
-    { id: 9, image: "/images/jesoloMartinka.webp" },
-    { id: 10, image: "/images/jesoloMartinka2.jpg" },
-  ];
-
-  const items = GalleryList.map((it, i) => ({
-    ...it,
-    alt: it.alt ?? `${t.title} ${i + 1}`,
+  const items = photos.map((photo) => ({
+    ...photo,
+    alt: t.photos[photo.id - 1],
   }));
 
-  return (
-    <section id="gallery" className="py-20 sm:py-28">
-      <div className="section-container flex flex-col items-center">
-        <span className="section-eyebrow">{t.eyebrow}</span>
-        <h2 className="mt-4 text-center section-heading">{t.title}</h2>
-        <p className="mt-5 text-center text-slate-600 text-lg max-w-2xl">{t.intro}</p>
-      </div>
-      <GalleryCarouselClient items={items} />
-    </section>
-  );
+  return <GalleryClient items={items} labels={t} />;
 }
