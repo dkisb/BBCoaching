@@ -1,9 +1,10 @@
 // components/Contact/ContactFormClient.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import TurnstileField, { type TurnstileHandle } from "./TurnstileField";
 
 type FormT = {
   name: string;
@@ -16,13 +17,15 @@ type FormT = {
   errorRequired: string;
   errorInvalidEmail: string;
   errorGeneric: string;
+  errorRateLimit: string;
+  errorCheck: string;
   trustNote: string;
 };
 
 const inputClass =
   "px-4 py-3.5 bg-white border border-slate-200 text-slate-900 outline-none rounded-sm w-full placeholder:text-slate-600 focus:ring-2 focus:ring-brand focus:border-brand transition-shadow";
 
-export default function ContactFormClient({ t }: { t: FormT }) {
+export default function ContactFormClient({ t, siteKey: initialSiteKey = "" }: { t: FormT; siteKey?: string }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -30,6 +33,13 @@ export default function ContactFormClient({ t }: { t: FormT }) {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  // The homepage is statically generated, so a key injected only at `next build`
+  // would be empty in the Docker image. When the server render has no key, ask
+  // the contact API, which reads TURNSTILE_SITE_KEY from the running container.
+  const [siteKey, setSiteKey] = useState(initialSiteKey);
+  const [turnstileReady, setTurnstileReady] = useState(initialSiteKey.length > 0);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const turnstileRef = useRef<TurnstileHandle>(null);
 
   useEffect(() => {
     AOS.init({
@@ -39,6 +49,30 @@ export default function ContactFormClient({ t }: { t: FormT }) {
       anchorPlacement: "top-bottom",
     });
   }, []);
+
+  useEffect(() => {
+    if (initialSiteKey) return;
+    let cancelled = false;
+
+    fetch("/api/contact", { headers: { Accept: "application/json" } })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("config"))))
+      .then((data: { siteKey?: unknown }) => {
+        if (cancelled) return;
+        if (typeof data.siteKey === "string" && data.siteKey.trim()) {
+          setSiteKey(data.siteKey.trim());
+        }
+      })
+      .catch(() => {
+        // Leave the widget off. The server also skips verification when the secret is unset.
+      })
+      .finally(() => {
+        if (!cancelled) setTurnstileReady(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialSiteKey]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -55,14 +89,31 @@ export default function ContactFormClient({ t }: { t: FormT }) {
       return;
     }
 
+    if (siteKey && !turnstileToken) {
+      setErrorMsg(t.errorCheck);
+      return;
+    }
+
     setLoading(true);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, message }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          message,
+          ...(turnstileToken ? { turnstileToken } : {}),
+        }),
       });
-      if (!res.ok) throw new Error(`Contact request failed with ${res.status}`);
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null;
+        if (res.status === 429) setErrorMsg(t.errorRateLimit);
+        else if (data?.error === "bot_check") setErrorMsg(t.errorCheck);
+        else setErrorMsg(t.errorGeneric);
+        return;
+      }
 
       setSuccess(true);
       setName("");
@@ -74,6 +125,7 @@ export default function ContactFormClient({ t }: { t: FormT }) {
       setErrorMsg(t.errorGeneric);
     } finally {
       setLoading(false);
+      turnstileRef.current?.reset();
     }
   };
 
@@ -135,7 +187,15 @@ export default function ContactFormClient({ t }: { t: FormT }) {
           className={`${inputClass} mt-4 h-[10rem] resize-none`}
         />
 
-        <button type="submit" disabled={loading} className="btn-race mt-6 w-full sm:w-auto sm:px-12">
+        {siteKey ? (
+          <TurnstileField ref={turnstileRef} siteKey={siteKey} onToken={setTurnstileToken} />
+        ) : null}
+
+        <button
+          type="submit"
+          disabled={loading || !turnstileReady}
+          className="btn-race mt-6 w-full sm:w-auto sm:px-12"
+        >
           {loading ? t.sending : t.send}
         </button>
 

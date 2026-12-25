@@ -209,7 +209,9 @@
 "success": "Köszönöm! Az üzeneted elküldve.",
 "errorRequired": "Kérlek töltsd ki a neved, email címed és üzeneted.",
 "errorInvalidEmail": "Kérlek adj meg egy érvényes email címet.",
-"errorGeneric": "Nem sikerült elküldeni az üzenetet"
+"errorGeneric": "Nem sikerült elküldeni az üzenetet",
+"errorRateLimit": "Túl sok próbálkozás. Kérlek várj egy percet, majd próbáld újra.",
+"errorCheck": "Kérlek fejezd be a biztonsági ellenőrzést."
 },
 "trustNote": "Ingyenes, 15 perces konzultáció. Nincs kötelezettség. Általában 24 órán belül válaszolok."
 },

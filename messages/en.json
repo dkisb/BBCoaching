@@ -209,7 +209,9 @@
       "success": "Thanks! Your message has been sent.",
       "errorRequired": "Please fill in your name, email and message.",
       "errorInvalidEmail": "Please enter a valid email address.",
-      "errorGeneric": "Failed to send message"
+      "errorGeneric": "Failed to send message",
+      "errorRateLimit": "Too many attempts. Please wait a minute and try again.",
+      "errorCheck": "Please complete the security check."
     },
     "trustNote": "Free 15-minute discovery call. No obligation. I usually reply within 24 hours."
   },
