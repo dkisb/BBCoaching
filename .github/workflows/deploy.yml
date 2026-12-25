@@ -27,18 +27,19 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      # `secrets` is not available in a step `if:`. This flag is true only when both Tailscale secrets are set.
-      HAS_TAILSCALE: ${{ secrets.TS_OAUTH_CLIENT_ID != '' && secrets.TS_OAUTH_SECRET != '' }}
+    # id-token is required so Tailscale can exchange a GitHub OIDC JWT (workload identity federation).
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
 
       - name: Connect to Tailscale
-        if: env.HAS_TAILSCALE == 'true'
+        if: ${{ secrets.TS_OAUTH_CLIENT_ID != '' }}
         uses: tailscale/github-action@v3
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          audience: ${{ secrets.TS_AUDIENCE || 'api.tailscale.com' }}
           tags: tag:ci
 
       - name: Set up SSH
