@@ -6,4 +6,4 @@ export function isLocale(x: string): x is Locale {
   return (locales as readonly string[]).includes(x);
 }
 
-export const siteUrl = "https://bertoldbors.com";
+export const siteUrl = "https://borsbertold.hu";

@@ -68,7 +68,7 @@ export async function POST(req: Request) {
 
     const resendApiKey = process.env.RESEND_API_KEY
     const toEmail = process.env.CONTACT_TO_EMAIL
-    const fromEmail = process.env.CONTACT_FROM_EMAIL || 'onboarding@resend.dev'
+    const fromEmail = process.env.CONTACT_FROM_EMAIL || 'noreply@notifications.borsbertold.hu'
 
     if (!resendApiKey || !toEmail) {
       console.error('[contact] Missing RESEND_API_KEY or CONTACT_TO_EMAIL')

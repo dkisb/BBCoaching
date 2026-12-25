@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://bertoldbors.com">
+  <a href="https://borsbertold.hu">
     <img src="public/images/logoDark.png" alt="Logo" width="200" height="250">
   </a>
 
@@ -8,10 +8,10 @@
   <p align="center">
     Professional Motorsport Coaching & Performance Analysis
     <br />
-    <a href="https://bertoldbors.com"><strong>Visit Website »</strong></a>
+    <a href="https://borsbertold.hu"><strong>Visit Website »</strong></a>
     <br />
     <br />
-    <a href="https://bertoldbors.com">View Demo</a>
+    <a href="https://borsbertold.hu">View Demo</a>
     ·
     <a href="https://github.com/dkisb/BBCoaching/issues">Report Bug</a>
     ·
@@ -21,7 +21,7 @@
 
 ## About The Project
 
-[![BB Coaching Screenshot][product-screenshot]](https://bertoldbors.com)
+[![BB Coaching Screenshot][product-screenshot]](https://borsbertold.hu)
 
 BB Coaching is a professional motorsport coaching platform founded by Bertold Bors, a motorsport performance analyst and driver development coach. The platform helps racing drivers reach their full potential through telemetry analysis, race data insights, and real-world racing experience.
 
@@ -130,7 +130,7 @@ Distributed under a proprietary license. All rights reserved by BB Coaching.
 
 ## Contact
 
-Bertold Bors - [@bbcoaching](https://bertoldbors.com) - bors.bertold@gmail.com
+Bertold Bors - [@bbcoaching](https://borsbertold.hu) - bertold@borsbertold.hu
 
 Project Link: [https://github.com/dkisb/BBCoaching](https://github.com/dkisb/BBCoaching)
 

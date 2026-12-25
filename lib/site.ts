@@ -1,7 +1,7 @@
 // Single source of truth for site identity used by metadata, schema, sitemap and robots.
 import { routing } from "@/i18n/routing";
 
-export const SITE_URL = "https://bertoldbors.com";
+export const SITE_URL = "https://borsbertold.hu";
 export const SITE_NAME = "BB Coaching";
 export const LOGO_PATH = "/images/logoDark.png";
 
