@@ -1,0 +1,115 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+
+  deploy:
+    needs: verify
+    # Manual runs from other branches must not deploy
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # id-token is required so Tailscale can exchange a GitHub OIDC JWT (workload identity federation).
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Connect to Tailscale
+        if: ${{ secrets.TS_OAUTH_CLIENT_ID != '' }}
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE || 'api.tailscale.com' }}
+          tags: tag:ci
+
+      - name: Set up SSH
+        id: ssh
+        env:
+          # Tailscale hostname when that secret exists; otherwise the current public host.
+          VPS_HOST: ${{ secrets.VPS_TAILSCALE_HOST || secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          set -euo pipefail
+          if [ -z "${VPS_HOST}" ] || [ -z "${VPS_USER}" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::VPS_HOST (or VPS_TAILSCALE_HOST) or VPS_USER is unset; skipping deploy"
+            exit 0
+          fi
+          echo "enabled=true" >> "$GITHUB_OUTPUT"
+          # Keyless Tailscale SSH: tag:ci authenticates as root on tag:prod — no VPS_SSH_KEY.
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          cat > ~/.ssh/config <<EOF
+          Host vps
+            HostName $VPS_HOST
+            User $VPS_USER
+            BatchMode yes
+            StrictHostKeyChecking accept-new
+            ServerAliveInterval 30
+          EOF
+
+      - name: Sync files
+        if: steps.ssh.outputs.enabled == 'true'
+        run: |
+          # Never rsync --delete into a directory that is not set up for this app
+          ssh vps 'test -f /opt/apps/bbcoaching/docker-compose.yml' || {
+            echo "::error::/opt/apps/bbcoaching/docker-compose.yml not found on the server (or SSH failed)"
+            exit 1
+          }
+          # no --delete-excluded: excluded files on the server (.env*, docker-compose.yml) are never removed
+          rsync -az --delete \
+            --exclude '.git' \
+            --exclude 'node_modules' \
+            --exclude '.next' \
+            --exclude '.vercel' \
+            --exclude '.env*' \
+            --exclude 'docker-compose.yml' \
+            ./ vps:/opt/apps/bbcoaching/
+
+      - name: Build and start
+        if: steps.ssh.outputs.enabled == 'true'
+        run: ssh vps 'cd /opt/apps/bbcoaching && docker compose up -d --build && docker image prune -f'
+
+      - name: Verify health
+        if: steps.ssh.outputs.enabled == 'true'
+        run: |
+          ssh vps 'bash -s' <<'EOF'
+          set -euo pipefail
+          cd /opt/apps/bbcoaching
+
+          for attempt in $(seq 1 30); do
+            for service in $(docker compose ps --services --status running); do
+              # Plain grep, as -q would break the pipe under pipefail
+              # </dev/null: without it, exec consumes the rest of this script from stdin
+              if docker compose exec -T "$service" wget -q -T 5 -O - http://127.0.0.1:3000/en </dev/null 2>/dev/null | grep "BB Coaching" >/dev/null; then
+                docker compose ps
+                exit 0
+              fi
+            done
+            sleep 2
+          done
+
+          docker compose ps
+          docker compose logs --tail 100
+          exit 1
+          EOF

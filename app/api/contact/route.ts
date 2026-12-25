@@ -1,5 +1,9 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, connection } from 'next/server'
 import { Resend } from 'resend'
+import { clientIp } from '@/lib/client-ip'
+import { consumeContactRateLimit } from '@/lib/contact-rate-limit'
+import { turnstileSiteKey } from '@/lib/runtime-env'
+import { verifyTurnstileToken } from '@/lib/turnstile'
 
 const MAX_LENGTH = { name: 100, email: 254, phone: 40, message: 5000 } as const
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -20,9 +24,43 @@ function parseContact(body: unknown): ContactInput | null {
   return tooLong ? null : input
 }
 
+function turnstileToken(body: unknown): string {
+  if (typeof body !== 'object' || body === null) return ''
+  const token = (body as Record<string, unknown>).turnstileToken
+  return typeof token === 'string' ? token.trim() : ''
+}
+
+// Site key for the widget. Dynamic so a Docker image built without the key
+// still picks up TURNSTILE_SITE_KEY from the container environment.
+export async function GET() {
+  await connection()
+  return NextResponse.json(
+    { siteKey: turnstileSiteKey() },
+    { headers: { 'Cache-Control': 'private, no-store' } }
+  )
+}
+
 export async function POST(req: Request) {
+  const ip = clientIp(req.headers)
+  const limit = consumeContactRateLimit(ip)
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: 'rate_limited' },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfterSeconds) } }
+    )
+  }
+
   try {
-    const input = parseContact(await req.json())
+    const body: unknown = await req.json()
+    const verdict = await verifyTurnstileToken(turnstileToken(body), ip)
+    if (verdict === 'invalid') {
+      return NextResponse.json({ error: 'bot_check' }, { status: 400 })
+    }
+    if (verdict === 'error') {
+      return NextResponse.json({ error: 'Failed to send' }, { status: 500 })
+    }
+
+    const input = parseContact(body)
     if (!input) {
       return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
     }

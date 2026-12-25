@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import ContactFormClient from "./ContactFormClient";
 import { ContactList } from "@/constant/constants";
+import { turnstileSiteKey } from "@/lib/runtime-env";
 
 export type ContactTranslations = {
   title: string;
@@ -21,6 +22,8 @@ export type ContactTranslations = {
     errorRequired: string;
     errorInvalidEmail: string;
     errorGeneric: string;
+    errorRateLimit: string;
+    errorCheck: string;
   };
   trustNote: string;
 };
@@ -79,8 +82,9 @@ export default function Contact({ t }: { t: ContactTranslations }) {
           </div>
         </div>
 
-        {/* form (client for interactivity + AOS) */}
-        <ContactFormClient t={{ ...t.form, trustNote: t.trustNote }} />
+        {/* form (client for interactivity + AOS). Site key is a runtime env read,
+            passed through so the widget does not depend on a build-time NEXT_PUBLIC_ inline. */}
+        <ContactFormClient siteKey={turnstileSiteKey()} t={{ ...t.form, trustNote: t.trustNote }} />
       </div>
     </section>
   );
