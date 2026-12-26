@@ -75,14 +75,13 @@ jobs:
             echo "::error::/opt/apps/bbcoaching/docker-compose.yml not found on the server (or SSH failed)"
             exit 1
           }
-          # no --delete-excluded: excluded files on the server (.env*, docker-compose.yml) are never removed
+          # no --delete-excluded: excluded files on the server (.env*) are never removed
           rsync -az --delete \
             --exclude '.git' \
             --exclude 'node_modules' \
             --exclude '.next' \
             --exclude '.vercel' \
             --exclude '.env*' \
-            --exclude 'docker-compose.yml' \
             ./ vps:/opt/apps/bbcoaching/
 
       - name: Build and start
