@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    container_name: bbcoaching
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:3003:3000"
+    networks:
+      - proxy
+    mem_limit: 384m
+    cpus: "0.5"
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  proxy:
+    external: true
